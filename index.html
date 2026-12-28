@@ -7,8 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="/fonderia/icona.svg">
 <meta name="description" content="Crea un font da un'immagine o disegnandolo, nel browser.">
 <script>try{const t=localStorage.getItem('fonderia.tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-  <script type="module" crossorigin src="/fonderia/assets/index-h5VUTvAi.js"></script>
-  <link rel="stylesheet" crossorigin href="/fonderia/assets/index-1TPnZKoF.css">
+  <script type="module" crossorigin src="/fonderia/assets/index-DMxbwLI4.js"></script>
+  <link rel="stylesheet" crossorigin href="/fonderia/assets/index-hTWDKqXS.css">
 </head>
 <body>
 <header>
@@ -29,6 +29,7 @@
     <button id="bExport" popovertarget="formats">Esporta</button>
     <button class="pri" id="bImp">Genera da immagine</button>
     <div id="formats" class="menu" popover>
+      <section id="check" aria-label="Controllo del font"></section>
       <button data-format="otf">OTF<span>Per installarlo e per la stampa. Curve originali.</span></button>
       <button data-format="ttf">TTF<span>Per installarlo ovunque, anche in Office.</span></button>
       <button data-format="woff2">WOFF2<span>Per i siti: il file più leggero.</span></button>
@@ -73,7 +74,7 @@
         <button class="pri" id="iGo" disabled>Importa</button>
         <div class="field"><label>Caratteri del foglio
           <textarea id="iChars" spellcheck="false" aria-describedby="iCharsHint"></textarea></label>
-          <p id="iCharsHint" class="note">Una riga di testo per ogni riga di lettere, spazi ignorati. <code>[H]</code> serve solo a misurare la scala e non si importa; <code>f_i</code> è una legatura, un solo glifo per fi.</p></div>
+          <p id="iCharsHint" class="note">Una riga di testo per ogni riga di lettere, spazi ignorati. <code>[H]</code> serve solo a misurare la scala e non si importa; <code>f_i</code> è una legatura, un solo glifo per fi; <code>a.ss01</code> una forma alternativa della a.</p></div>
         <label>Righe del foglio da saltare (titoli, parole di prova) <input id="iSkip" placeholder="es. 1, 6"></label>
         <label class="chk" id="iInvBox"><input type="checkbox" id="iInv"> Lettere chiare su fondo scuro</label>
         <label class="chk" id="iFlatBox" hidden><input type="checkbox" id="iFlat" checked> Raddrizza la foto</label>
@@ -88,7 +89,7 @@
     <div id="iView" hidden>
       <div id="iFix" hidden>
         <p id="iFixHint" class="note">Clic su un riquadro per cambiarne la lettera. Trascina sull'immagine per disegnarne uno nuovo.</p>
-        <div id="iFixOne" class="row mid" hidden><label class="in">Lettera <input id="iLetter" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="iLetterHint"></label>
+        <div id="iFixOne" class="row mid" hidden><label class="in">Lettera <input id="iLetter" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="iLetterHint"></label>
           <button id="iOff">Escludi</button><span id="iLetterHint" class="note"><kbd>Invio</kbd> passa al riquadro dopo</span></div>
         <div class="row mid"><button class="quiet" id="iUndo" hidden>Annulla correzione</button><button class="quiet" id="iDraw" aria-pressed="false">Disegna un riquadro</button></div>
       </div>
@@ -98,12 +99,14 @@
   </div>
 </dialog>
 <main>
-  <section class="glyphs" aria-labelledby="glyphsT">
-    <h2 id="glyphsT">Glifi <small id="gCount"></small></h2>
+  <section class="glyphs" aria-label="Glifi e lingue del font">
+    <div class="lists"><div class="steps" role="group" aria-label="Elenco"><button data-list="glyphs" class="act" aria-pressed="true">Glifi <small id="gCount"></small></button><button data-list="langs" aria-pressed="false">Lingue <small id="lCount"></small></button></div></div>
     <div class="drawer" id="drawer"></div>
-    <div class="add">
-      <label>Nuovo carattere o legatura <input id="newCh" maxlength="4" autocomplete="off"></label>
+    <div class="langs" id="langs" hidden></div>
+    <div class="add" id="add">
+      <label>Nuovo carattere o legatura <input id="newCh" maxlength="6" autocomplete="off"></label>
       <button id="bAdd">Aggiungi</button><button class="quiet" id="bDel">Rimuovi</button>
+      <button id="bVar" hidden></button>
     </div>
   </section>
 
@@ -137,20 +140,25 @@
           <dt>Penna</dt><dd>Clic: punto d'angolo. Clic e trascina: punto curvo. Clic sul primo punto o <kbd>Invio</kbd>: chiude il contorno.</dd>
           <dt>Seleziona</dt><dd>Trascina punti, maniglie o forme intere. Doppio clic su un punto: curva o angolo. Doppio clic su un tratto: aggiunge un punto.</dd>
           <dt>Larghezza</dt><dd>Trascina la linea rossa.</dd>
+          <dt>Agganci</dt><dd>I rombi blu dicono dove vanno accenti, cediglia e ogonek. Trascinane uno per spostarli in tutte le lettere che li usano; doppio clic: torna al posto calcolato.</dd>
           <dt>Tastiera</dt><dd><kbd>Ctrl C</kbd> <kbd>Ctrl V</kbd> copia forme tra glifi, utile per riusare le grazie. <kbd>Ctrl A</kbd> seleziona tutto. Le frecce spostano di 1, con <kbd>Shift</kbd> di 10.</dd>
           <dt>Vista</dt><dd>Rotella: zoom. <kbd>Spazio</kbd> e trascina: sposta il foglio.</dd>
           <dt>Buchi</dt><dd>Un contorno interamente dentro un altro diventa un buco, in automatico.</dd>
         </dl>
       </div>
     </div>
-    <div class="stage"><canvas id="cv"></canvas><p id="msg" role="status"></p></div>
+    <div class="stage"><canvas id="cv"></canvas>
+      <div id="made" hidden><span id="madeOf"></span><button id="bCompose" hidden></button></div>
+      <p id="msg" role="status"></p></div>
   </section>
 
   <section class="proof" aria-labelledby="proofT">
     <div class="bar">
       <h2 id="proofT">Anteprima dal vivo</h2>
       <label class="in">Dimensione <input type="range" id="sz" min="14" max="140" value="48"><output id="szV" for="sz">48px</output></label>
-      <label class="chk"><input type="checkbox" id="dligOn" checked> Legature facoltative (ct, st, Th…)</label>
+      <label class="chk"><input type="checkbox" id="dligOn" checked> Legature facoltative</label>
+      <label class="chk" id="tnumBox" hidden><input type="checkbox" id="tnumOn"> Cifre da colonna</label>
+      <label class="in" id="ssBox" hidden>Varianti <select id="ssOn"></select></label>
     </div>
     <textarea id="prev" class="dlig" spellcheck="false" aria-label="Testo di prova">HOTEL TITOLO
 lino olio nonno
@@ -193,7 +201,7 @@ Effimero fiocco, flauto e affluenza: Theodor e Victor sulle strette spire</texta
         <button id="kMinus" aria-label="Avvicina di 10">−10</button><button id="kPlus" aria-label="Allontana di 10">+10</button>
       </div>
       <datalist id="kCommon"><option>AV</option><option>AT</option><option>AY</option><option>AW</option><option>LT</option><option>LV</option><option>LY</option><option>PA</option><option>TA</option><option>To</option><option>Ta</option><option>Te</option><option>Ty</option><option>VA</option><option>Vo</option><option>Va</option><option>WA</option><option>YA</option><option>Yo</option><option>FA</option><option>r.</option><option>y.</option><option>T.</option><option>V.</option><option>L’</option></datalist>
-      <p class="note" id="kHint">Un valore negativo avvicina, uno positivo allontana.</p>
+      <p class="note" id="kHint">Un valore negativo avvicina, uno positivo allontana. Vale anche per le accentate delle due lettere.</p>
       <div class="kprev" id="kPrev"></div>
       <div class="klist" id="kList"></div>
     </section>
