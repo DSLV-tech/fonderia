@@ -7,8 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="/fonderia/icona.svg">
 <meta name="description" content="Crea un font da un'immagine o disegnandolo, nel browser.">
 <script>try{const t=localStorage.getItem('fonderia.tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-  <script type="module" crossorigin src="/fonderia/assets/index-DMxbwLI4.js"></script>
-  <link rel="stylesheet" crossorigin href="/fonderia/assets/index-hTWDKqXS.css">
+  <script type="module" crossorigin src="/fonderia/assets/index-Psau4nFw.js"></script>
+  <link rel="stylesheet" crossorigin href="/fonderia/assets/index-oLMEyWbz.css">
 </head>
 <body>
 <header>
@@ -128,20 +128,29 @@
         <button class="ico" id="bFlipV" data-tip="Specchia in verticale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 3-5 5-5-5zM17 21l-5-5-5 5zM4 12H2M10 12H8M16 12h-2M22 12h-2"/></svg><span>Specchia ↕</span></button>
         <button class="ico" id="bDelSel" data-tip="Elimina la selezione · Canc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg><span>Elimina</span></button>
       </div>
+      <div class="group" role="group" aria-label="Forme">
+        <button class="ico" id="bUnite" data-tip="Unisci le forme che si toccano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3a1 1 0 0 0 1 1h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-3a1 1 0 0 0-1-1z"/></svg><span>Unisci</span></button>
+        <button class="ico" id="bSubtract" data-tip="Sottrai la selezione dalle altre forme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 22a2 2 0 0 1-2-2M16 22h-2M16 4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-5a2 2 0 0 1 2-2h5a1 1 0 0 0 1-1zM20 8a2 2 0 0 1 2 2M22 14v2M22 20a2 2 0 0 1-2 2"/></svg><span>Sottrai</span></button>
+        <button class="ico" id="bIntersect" data-tip="Tieni solo la parte in comune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 22a2 2 0 0 1-2-2M14 2a2 2 0 0 1 2 2M16 22h-2M2 10V8M2 4a2 2 0 0 1 2-2M20 8a2 2 0 0 1 2 2M22 14v2M22 20a2 2 0 0 1-2 2M4 16a2 2 0 0 1-2-2M8 10a2 2 0 0 1 2-2h5a1 1 0 0 1 1 1v5a2 2 0 0 1-2 2H9a1 1 0 0 1-1-1zM8 2h2"/></svg><span>Interseca</span></button>
+      </div>
       <div class="group" role="group" aria-label="Vista">
         <button class="ico" id="bFit" data-tip="Adatta la vista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>Adatta vista</span></button>
-        <label class="chk"><input type="checkbox" id="fillOn"> Riempi</label>
-        <label class="chk"><input type="checkbox" id="snapOn" checked> Griglia 10</label>
+        <label class="ico" data-tip="Riempi: la lettera senza punti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0zM5 2l5 5M2 13h15M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4"/></svg><input type="checkbox" id="fillOn"><span>Riempi</span></label>
+        <label class="ico" data-tip="Griglia di 10 unità"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><input type="checkbox" id="snapOn" checked><span>Griglia di 10 unità</span></label>
       </div>
-      <button class="quiet" id="bHelp" popovertarget="help">Comandi</button>
+      <button class="ico" id="bHelp" popovertarget="help" data-tip="Comandi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg><span>Comandi</span></button>
       <div id="help" popover>
         <h2>Comandi del tavolo</h2>
         <dl>
           <dt>Penna</dt><dd>Clic: punto d'angolo. Clic e trascina: punto curvo. Clic sul primo punto o <kbd>Invio</kbd>: chiude il contorno.</dd>
           <dt>Seleziona</dt><dd>Trascina punti, maniglie o forme intere. Doppio clic su un punto: curva o angolo. Doppio clic su un tratto: aggiunge un punto.</dd>
+          <dt>Riquadro</dt><dd>Attorno ai punti scelti: i quadratini scalano, il pomello ruota. <kbd>Shift</kbd> mantiene le proporzioni o ruota di 15° in 15°; <kbd>Ctrl</kbd> su un lato inclina; sul Mac, <kbd>Cmd</kbd>.</dd>
+          <dt>Allinea</dt><dd>Più forme si allineano tra loro, una sola al resto della lettera, la lettera intera alla sua casella.</dd>
+          <dt>Parti</dt><dd>I tratti blu sono parti: la stessa grazia o la stessa asta in più lettere. Cambiane i punti e cambiano ovunque. Se sposti, giri o specchi una parte, o trasformi l'intera lettera, vale solo lì.</dd>
+          <dt>Forme</dt><dd>Unisci fonde le forme selezionate con quelle che toccano; senza selezione, tutte. Sottrai e Interseca usano la forma selezionata come stampo: disegnala sopra le altre e premi il pulsante.</dd>
           <dt>Larghezza</dt><dd>Trascina la linea rossa.</dd>
           <dt>Agganci</dt><dd>I rombi blu dicono dove vanno accenti, cediglia e ogonek. Trascinane uno per spostarli in tutte le lettere che li usano; doppio clic: torna al posto calcolato.</dd>
-          <dt>Tastiera</dt><dd><kbd>Ctrl C</kbd> <kbd>Ctrl V</kbd> copia forme tra glifi, utile per riusare le grazie. <kbd>Ctrl A</kbd> seleziona tutto. Le frecce spostano di 1, con <kbd>Shift</kbd> di 10.</dd>
+          <dt>Tastiera</dt><dd><kbd>Ctrl C</kbd> <kbd>Ctrl V</kbd> copia forme tra glifi. <kbd>Ctrl A</kbd> seleziona tutto. Le frecce spostano di 1, con <kbd>Shift</kbd> di 10.</dd>
           <dt>Vista</dt><dd>Rotella: zoom. <kbd>Spazio</kbd> e trascina: sposta il foglio.</dd>
           <dt>Buchi</dt><dd>Un contorno interamente dentro un altro diventa un buco, in automatico.</dd>
         </dl>
@@ -168,6 +177,27 @@ Effimero fiocco, flauto e affluenza: Theodor e Victor sulle strette spire</texta
   </section>
 
   <aside class="side" aria-label="Regolazioni del font">
+    <section aria-labelledby="selT">
+      <h2 id="selT">Misure <small id="selN"></small></h2>
+      <div class="metrics">
+        <label>X <input type="number" id="selX"></label><label>Larghezza <input type="number" id="selW" min="1"></label><label>Rotazione ° <input type="number" id="selRot" step="any"></label>
+        <label>Y <input type="number" id="selY"></label><label>Altezza <input type="number" id="selH" min="1"></label><label>Inclinazione ° <input type="number" id="selLean" step="any" min="-60" max="60"></label>
+      </div>
+      <div class="aligns" role="group" aria-label="Allinea">
+          <button class="ico" data-align="x -1" data-tip="Allinea a sinistra"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="9" height="6" x="6" y="14" rx="2"/><rect width="16" height="6" x="6" y="4" rx="2"/><path d="M2 2v20"/></svg><span>Allinea a sinistra</span></button>
+          <button class="ico" data-align="x 0" data-tip="Centra in orizzontale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 10H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4M16 10h4a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-4M8 20H7a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h1M16 14h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1"/></svg><span>Centra in orizzontale</span></button>
+          <button class="ico" data-align="x 1" data-tip="Allinea a destra"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="6" x="2" y="4" rx="2"/><rect width="9" height="6" x="9" y="14" rx="2"/><path d="M22 22V2"/></svg><span>Allinea a destra</span></button>
+          <button class="ico" data-align="y 1" data-tip="Allinea in alto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="6" height="16" x="4" y="6" rx="2"/><rect width="6" height="9" x="14" y="6" rx="2"/><path d="M22 2H2"/></svg><span>Allinea in alto</span></button>
+          <button class="ico" data-align="y 0" data-tip="Centra in verticale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M10 16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4M10 8V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4M20 16v1a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-1M14 8V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"/></svg><span>Centra in verticale</span></button>
+          <button class="ico" data-align="y -1" data-tip="Allinea in basso"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="6" height="16" x="4" y="2" rx="2"/><rect width="6" height="9" x="14" y="9" rx="2"/><path d="M22 22H2"/></svg><span>Allinea in basso</span></button>
+      </div>
+    </section>
+    <section aria-labelledby="partT">
+      <h2 id="partT">Parti</h2>
+      <p class="note" id="partHint">Una grazia o un'asta che cambi in una lettera e cambia in tutte. Scegline i punti sul tavolo e crea la parte: le forme uguali si trovano da sole.</p>
+      <div id="partList"></div>
+      <button id="bPart">Crea dalla selezione</button>
+    </section>
     <section>
       <h2>Metriche <small>unità su 1000</small></h2>
       <div class="metrics">
