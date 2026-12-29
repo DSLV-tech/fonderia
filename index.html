@@ -7,8 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="/fonderia/icona.svg">
 <meta name="description" content="Crea un font da un'immagine o disegnandolo, nel browser.">
 <script>try{const t=localStorage.getItem('fonderia.tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-  <script type="module" crossorigin src="/fonderia/assets/index-Psau4nFw.js"></script>
-  <link rel="stylesheet" crossorigin href="/fonderia/assets/index-oLMEyWbz.css">
+  <script type="module" crossorigin src="/fonderia/assets/index-DCAudbyk.js"></script>
+  <link rel="stylesheet" crossorigin href="/fonderia/assets/index-DpatD2jV.css">
 </head>
 <body>
 <header>
@@ -113,7 +113,6 @@
   <section class="sheet" aria-label="Disegno">
     <div class="bar">
       <div class="big" id="cur">A</div>
-      <label class="in">Larghezza <input type="number" id="adv"></label>
       <div class="group" role="group" aria-label="Strumenti">
         <button class="ico" data-tool="sel" data-tip="Seleziona · V"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></svg><span>Seleziona</span></button>
         <button class="ico" data-tool="pen" data-tip="Penna · P"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18M2.3 2.3l7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg><span>Penna</span></button>
@@ -148,13 +147,22 @@
           <dt>Allinea</dt><dd>Più forme si allineano tra loro, una sola al resto della lettera, la lettera intera alla sua casella.</dd>
           <dt>Parti</dt><dd>I tratti blu sono parti: la stessa grazia o la stessa asta in più lettere. Cambiane i punti e cambiano ovunque. Se sposti, giri o specchi una parte, o trasformi l'intera lettera, vale solo lì.</dd>
           <dt>Forme</dt><dd>Unisci fonde le forme selezionate con quelle che toccano; senza selezione, tutte. Sottrai e Interseca usano la forma selezionata come stampo: disegnala sopra le altre e premi il pulsante.</dd>
-          <dt>Larghezza</dt><dd>Trascina la linea rossa.</dd>
+          <dt>Parola</dt><dd>Scrivila sopra il foglio, o fai doppio clic su una parola nell'anteprima. Clic su una lettera, o le frecce: la apre. Una lettera scelta dall'elenco che nella parola non c'è si prova al posto di quella aperta.</dd>
+          <dt>Spazi</dt><dd>Le linee rosse sono i margini della lettera, ovunque si trovi. Trascina invece una lettera vicina per la crenatura, che vale solo per quella coppia; da tastiera, <kbd>Alt</kbd> e le frecce avvicinano o allontanano dalla lettera prima.</dd>
           <dt>Agganci</dt><dd>I rombi blu dicono dove vanno accenti, cediglia e ogonek. Trascinane uno per spostarli in tutte le lettere che li usano; doppio clic: torna al posto calcolato.</dd>
           <dt>Tastiera</dt><dd><kbd>Ctrl C</kbd> <kbd>Ctrl V</kbd> copia forme tra glifi. <kbd>Ctrl A</kbd> seleziona tutto. Le frecce spostano di 1, con <kbd>Shift</kbd> di 10.</dd>
           <dt>Vista</dt><dd>Rotella: zoom. <kbd>Spazio</kbd> e trascina: sposta il foglio.</dd>
           <dt>Buchi</dt><dd>Un contorno interamente dentro un altro diventa un buco, in automatico.</dd>
         </dl>
       </div>
+    </div>
+    <div class="bar spacing" role="group" aria-label="Parola e spazi">
+      <label class="in">Parola <input type="search" id="word" list="words" maxlength="40" placeholder="Solo la lettera" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <datalist id="words"></datalist>
+      <span class="note" id="wordNote" role="status"></span>
+      <label class="in">Margine sinistro <input type="number" id="sbL"></label>
+      <label class="in">destro <input type="number" id="sbR" aria-label="Margine destro"></label>
+      <label class="in">Larghezza <input type="number" id="adv"></label>
     </div>
     <div class="stage"><canvas id="cv"></canvas>
       <div id="made" hidden><span id="madeOf"></span><button id="bCompose" hidden></button></div>
@@ -173,7 +181,7 @@
 lino olio nonno
 Quel fez sghembo copre davanti
 Effimero fiocco, flauto e affluenza: Theodor e Victor sulle strette spire</textarea>
-    <div class="foot"><p id="fontState" role="status"></p><p class="note">È il font che esporti. Un riquadro vuoto è una lettera che manca ancora.</p></div>
+    <div class="foot"><p id="fontState" role="status"></p><p class="note">È il font che esporti. Un riquadro vuoto è una lettera che manca; doppio clic su una parola la porta sul tavolo.</p></div>
   </section>
 
   <aside class="side" aria-label="Regolazioni del font">
