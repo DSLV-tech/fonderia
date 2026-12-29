@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="/fonderia/icona.svg">
 <meta name="description" content="Crea un font da un'immagine o disegnandolo, nel browser.">
 <script>try{const t=localStorage.getItem('fonderia.tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-  <script type="module" crossorigin src="/fonderia/assets/index-fhMMJkSp.js"></script>
+  <script type="module" crossorigin src="/fonderia/assets/index-Cv2Y1Ar4.js"></script>
   <link rel="stylesheet" crossorigin href="/fonderia/assets/index-Dp1C4wqZ.css">
 </head>
 <body>
@@ -150,8 +150,8 @@
       <div id="help" popover>
         <h2>Comandi del tavolo</h2>
         <dl>
-          <dt>Penna</dt><dd>Clic: punto d'angolo. Clic e trascina: punto curvo. Clic sul primo punto o <kbd>Invio</kbd>: chiude il contorno.</dd>
-          <dt>Seleziona</dt><dd>Trascina punti, maniglie o forme intere. Doppio clic su un punto: curva o angolo. Doppio clic su un tratto: aggiunge un punto.</dd>
+          <dt>Penna</dt><dd>Clic: punto d'angolo. Clic e trascina: punto curvo. Clic di nuovo sull'ultimo punto: da lì il lato riparte dritto; trascinando, la curva riparte in un'altra direzione. Clic sul primo punto o <kbd>Invio</kbd>: chiude il contorno.</dd>
+          <dt>Seleziona</dt><dd>Trascina punti, maniglie o forme intere. Con <kbd>Alt</kbd> una maniglia si muove da sola e fa uno spigolo; riportata sul suo punto, sparisce. Doppio clic su un punto: curva o angolo. Doppio clic su un tratto: aggiunge un punto.</dd>
           <dt>Riquadro</dt><dd>Attorno ai punti scelti: i quadratini scalano, il pomello ruota. <kbd>Shift</kbd> mantiene le proporzioni o ruota di 15° in 15°; <kbd>Ctrl</kbd> su un lato inclina; sul Mac, <kbd>Cmd</kbd>.</dd>
           <dt>Allinea</dt><dd>Più forme si allineano tra loro, una sola al resto della lettera, la lettera intera alla sua casella.</dd>
           <dt>Parti</dt><dd>I tratti blu sono parti: la stessa grazia o la stessa asta in più lettere. Cambiane i punti e cambiano ovunque. Se sposti, giri o specchi una parte, o trasformi l'intera lettera, vale solo lì.</dd>
@@ -246,7 +246,7 @@ Effimero fiocco, flauto e affluenza: Theodor e Victor sulle strette spire</texta
     </section>
     <section class="kern">
       <h2>Crenatura</h2>
-      <p class="note">Si calcola da sola quando importi un foglio. Se hai cambiato le lettere a mano, il ricalcolo rifà i margini di tutte e tiene le coppie decise da te.</p>
+      <p class="note">Spazi e crenatura si calcolano da soli, quando importi un foglio e quando finisci una lettera che disegni tu: da lì li tiene l'app, finché non ne cambi un margine a mano. Il ricalcolo rifà i margini di tutte e tiene le coppie decise da te.</p>
       <div class="row">
         <button id="kAuto">Ricalcola spazi e crenatura</button>
         <button id="kRestore" hidden>Ripristina coppie precedenti</button>
