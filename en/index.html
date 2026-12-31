@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" class="ingresso">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fonderia, make a font in your browser</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonderia/assets/DSLVTavolo-Regular-Baa1tm_O.woff2">
+<link rel="icon" type="image/svg+xml" href="/fonderia/icona.svg">
+<meta name="description" content="A type foundry in your browser: from a sheet of letters, or a drawing, to a font you can install. Free, no account.">
+<meta name="theme-color" content="#ff4326">
+<link rel="canonical" href="https://dslv-tech.github.io/fonderia/en/">
+<link rel="alternate" hreflang="it" href="https://dslv-tech.github.io/fonderia/">
+<link rel="alternate" hreflang="en" href="https://dslv-tech.github.io/fonderia/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Fonderia, make a font in your browser">
+<meta property="og:description" content="From a sheet of letters, or a drawing, to a font you can install. Free, no account.">
+<meta property="og:url" content="https://dslv-tech.github.io/fonderia/en/">
+<meta property="og:image" content="https://dslv-tech.github.io/fonderia/anteprima-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{const t=localStorage.getItem('fonderia.tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<!-- ingresso: si vede la pagina iniziale; c'è già, così la vede anche chi ha JavaScript spento. torna: c'è forse un lavoro salvato, e il titolo aspetta di saperlo. moto: le parti possono
+     entrare con un movimento; se il programma non parte entro qualche secondo, tutto torna visibile. attesa: il pulsante premuto
+     prima che il programma sia pronto; lo preme main.ts appena può -->
+<script>{const c=document.documentElement.classList;try{if(sessionStorage.getItem('fonderia.entrato'))c.remove('ingresso');if(localStorage.getItem('fonderia.torna'))c.add('torna')}catch{}
+if(matchMedia('(prefers-reduced-motion:no-preference)').matches)c.add('moto');setTimeout(()=>{if(!c.contains('pronta'))c.remove('moto','torna')},6000)}
+window.attesa={};addEventListener('click',e=>{const b=window.attesa&&e.target.closest('#start button');if(b){e.stopPropagation();window.attesa.b=b}},true)</script>
+<script type="application/json" id="parole">{"Preparo il motore dei font: la prima volta scarica circa 17 MB…":"Starting the font engine: the first time it downloads about 17 MB…","Preparo l'anteprima…":"Preparing the preview…","Font vuoto: nessun glifo disegnato.":"Empty font: no glyphs drawn.","Font valido · ◆◆":"Valid font · ◆◆","glifo":"glyph","glifi":"glyphs","legatura":"ligature","legature":"ligatures","variante":"alternate","varianti":"alternates","coppia di crenatura":"kerning pair","coppie di crenatura":"kerning pairs","Anteprima non riuscita: ◆.":"Preview failed: ◆.","Nessuna":"None","non è un file di progetto":"it is not a project file","la cartella non è un UFO":"the folder is not a UFO","Aperto ◆: ◆.":"Opened ◆: ◆.","◆ accentate seguono la loro lettera.":"◆ accented letters follow their base letter.","◆ fuori: senza un carattere proprio qui non ◆ posto.":"◆ left out: without a character of ◆ there is no place here.","Un glifo resta":"One glyph is","◆ glifi restano":"◆ glyphs are","ha":"its own","hanno":"their own","Se il font non è tuo, prima di pubblicarne una versione cambiagli nome e controlla la licenza.":"If the font is not yours, rename it and check the licence before you publish a version.","Il font è vuoto: non c'è niente da esportare.":"The font is empty: there is nothing to export.","Tracciati aperti o minuscoli, senza una forma da riempire":"Open or tiny paths, with no shape to fill","Un contorno che si attraversa: una parte può sparire dal font. «Unisci» lo sistema":"An outline that crosses itself: part of it may vanish from the font. “Merge” fixes it","Il disegno esce molto dalla larghezza: finirebbe sopra le lettere vicine":"The drawing goes far beyond its width: it would run over the letters next to it","Lo spazio tra le parole è ◆ (◆): di solito è tra 200 e 350.":"The word space is ◆ (◆): it is usually between 200 and 350.","molto stretto":"very narrow","molto largo":"very wide","L'apostrofo è schiacciato tra le lettere: ◆. Le coppie di crenatura vanno rifatte; i margini e quelle decise a mano restano.":"The apostrophe is squeezed between letters: ◆. The kerning pairs need redoing; margins and pairs set by hand are kept.","◆: la metrica dice ◆, le lettere ◆.":"◆: the metric says ◆, the letters say ◆.","Altezza delle maiuscole":"Cap height","Altezza delle minuscole":"x-height","Ascendenti":"Ascenders","Discendenti":"Descenders","Il font si chiama ◆: scegline uno, o prenderà il posto di un altro con lo stesso nome.":"The font is ◆: choose a name, or it will replace another with the same one.","ancora «◆»":"still called “◆”","senza nome":"unnamed","Il nome è lungo ◆ caratteri: oltre 27 alcuni programmi lo tagliano.":"The name is ◆ characters long: past 27 some programs cut it off.","Mancano lettere dell'alfabeto":"Letters of the alphabet are missing","Mancano cifre o punteggiatura":"Figures or punctuation are missing","Mancano simboli comuni: nei testi si vedrebbero in un altro carattere":"Common symbols are missing: in text they would show in another typeface","Legature e varianti fuori dal font: manca la lettera da cui partono":"Ligatures and alternates left out of the font: the letter they start from is missing","Rifai le coppie":"Redo the pairs","Usa ◆":"Use ◆","Apri ◆":"Open ◆","e un altro":"and one more","e altri ◆":"and ◆ more","Controllo: tutto in ordine":"Check: all in order","Controllo: una cosa da guardare":"Check: one thing to look at","Controllo: ◆ cose da guardare":"Check: ◆ things to look at","Rinascimentale":"Old style","Transizionale":"Transitional","Moderno, neoclassico":"Modern, neoclassical","Lapidario":"Glyphic","Slab geometrico":"Geometric slab","Slab ottocentesco":"Nineteenth-century slab","Slab umanistico":"Humanist slab","Grottesco":"Grotesque","Neogrottesco":"Neo-grotesque","Sans geometrico":"Geometric sans","Sans umanistico":"Humanist sans","Con grazie":"Serif","Slab, grazie squadrate":"Slab serif","Senza grazie":"Sans serif","A cuneo":"Wedge","Raccordate, nette":"Bracketed, crisp","Raccordate":"Bracketed","Filiformi":"Hairline","Triangolari":"Triangular","Squadrate":"Square","Corte":"Short","Orizzontali":"Horizontal","Perpendicolari":"Perpendicular","Arrotondate":"Rounded","Svasate":"Flared","Nessuno":"None","Basso":"Low","Medio":"Medium","Alto":"High","Estremo":"Extreme","Strette":"Narrow","Un po' strette":"Slightly narrow","Normali":"Normal","Larghe":"Wide","Piccole":"Small","Medie":"Medium","Grandi":"Large","Rinascimento":"Renaissance","Settecento":"Eighteenth century","Ottocento":"Nineteenth century","Anni Venti e Trenta":"1920s and 1930s","Anni Sessanta e Settanta":"1960s and 1970s","Contemporanea":"Contemporary","Testi lunghi":"Long texts","Titoli":"Headlines","Schermi e interfacce":"Screens and interfaces","Marchi e insegne":"Logos and signs","Accenti":"Accents","Segni sotto":"Marks below","◆ e altri ◆ glifi":"◆ and ◆ more glyphs"," e ":" and ","◆ e ◆":"◆ and ◆","◆ ◆ da ◆: la modifica andava oltre la parte. Le altre lettere non cambiano.":"◆ ◆ from ◆: the edit went beyond the part. The other letters do not change.","si sono staccate":"came loose","si è staccata":"came loose","◆ ◆ anche in ◆. Annulla riporta tutto.":"◆ ◆ in ◆ too. Undo restores everything.","cambiate":"changed","cambiata":"changed","«◆» ha i margini della ◆: sono cambiati lì, e in tutte le sue accentate.":"“◆” takes its margins from ◆: they changed there, and in all its accented forms.","◆: ◆◆. Vale ovunque le due lettere si incontrano.":"◆: ◆◆. It applies wherever the two letters meet.","Altezza x":"x-height","Maiuscole":"Capitals","Base":"Baseline","Guida":"Guide","Guida tolta. Annulla la riporta.":"Guide removed. Undo brings it back.","Seleziona solo la forma che ◆.":"Select only the shape that ◆.","taglia: verrà tolta dalle altre":"cuts: it will be taken out of the others","fa da stampo: delle altre resta la parte in comune":"acts as the cutter: only the shared area of the others remains","Due bordi sono troppo vicini per distinguerli: sposta una forma di un'unità e riprova.":"Two edges are too close to tell apart: move a shape by one unit and try again.","forme troppo vicine per distinguerne i bordi":"shapes too close to tell their edges apart","Niente da unire: le forme non si sovrappongono.":"Nothing to merge: the shapes do not overlap.","La forma selezionata non si sovrappone alle altre.":"The selected shape does not overlap the others.","niente di disegnato":"nothing drawn","lettera intera":"whole letter","1 punto":"1 point","◆ punti":"◆ points","È già allineato.":"It is already aligned.","Qui non c'è ancora niente di disegnato.":"Nothing has been drawn here yet."," e a ":" and at ","Guida a ◆, in tutte le lettere. Trascinala dove serve; fuori dal foglio, sparisce.":"Guide at ◆, in every letter. Drag it where you need it; off the sheet, it disappears.","Seleziona uno o più punti.":"Select one or more points.","«◆» al posto di «◆»":"“◆” in place of “◆”","Non riesco a leggere questa immagine.":"I cannot read this image.","Forme copiate: incollale in un altro glifo con Ctrl V.":"Shapes copied: paste them into another glyph with Ctrl V.","Composta da ◆: si aggiorna da sola":"Built from ◆: updates by itself","Disegnata: non cambia con ◆":"Drawn: does not change with ◆","Componi da ◆":"Build from ◆","«◆» ora si compone da sola. Annulla riporta il disegno.":"“◆” now builds itself. Undo brings the drawing back.","Artistici, se li vuoi":"Artistic, if you want them","Caratteri scelti da me":"Characters I choose","su misura":"custom"," (completo)":" (complete)"," (◆ di ◆)":" (◆ of ◆)","Scegli uno stile…":"Choose a style…","◆ (dallo stile)":"◆ (from the style)","Non indicare":"Leave open","Terminazioni":"Stroke endings","Grazie":"Serifs","Scegli prima uno stile, oppure descrivilo con parole tue.":"Choose a style first, or describe it in your own words.","Scrivi prima i caratteri del foglio, nel passo 2.":"First type the characters on the sheet, in step 2.","Per il primo foglio. Gli altri dovranno somigliargli.":"For the first sheet. The others will have to match it.","Il generatore si ricorda dei fogli precedenti e mantiene lo stile.":"The generator remembers the previous sheets and keeps the style.","Per una chat nuova o un generatore senza memoria: allega insieme al prompt l'immagine di un foglio riuscito.":"For a new chat or a generator without memory: attach the image of a good sheet along with the prompt.","Prompt «◆» copiato. Incollalo nel generatore di immagini alla risoluzione più alta (in Gemini: Images, poi 2K), salva il risultato e caricalo nel passo 2.":"Prompt “◆” copied. Paste it into the image generator at the highest resolution (in Gemini: Images, then 2K), save the result and load it in step 2.","Non posso copiare negli appunti: seleziona il testo qui sotto.":"I cannot copy to the clipboard: select the text below.","Importati ◆ glifi dall'immagine◆. Se una lettera non ti convince, Annulla la riporta com'era.◆":"Imported ◆ glyphs from the image◆. If a letter does not convince you, Undo puts it back as it was.◆",", e ora si compongono ◆ accentate in più":", and ◆ more accented letters now build themselves"," ◆ ancora da sistemare in «Genera da immagine».":" ◆ still to be sorted out in “Generate from image”.","Un foglio è":"One sheet is","◆ fogli sono":"◆ sheets are","Leggo l'immagine ◆ di ◆…":"Reading image ◆ of ◆…","Leggo l'immagine…":"Reading the image…","Non riesco a leggere ◆.":"I cannot read ◆.","Trovate ◆ righe (◆).":"Found ◆ rows (◆)."," saltata":" skipped"," Foto raddrizzata◆.":" Photo straightened◆.",": era girata di ◆°":": it was turned by ◆°"," Alcune lettere si toccavano e le ho divise: controlla ◆.":" Some letters were touching and I split them: check ◆.","◆◆ Non torna nessuna riga: ◆. Correggi i riquadri, i caratteri o le righe da saltare.":"◆◆ No row matches: ◆. Fix the boxes, the characters or the rows to skip.","◆ ◆ glifi pronti◆.":"◆ ◆ glyphs ready◆."," (◆: vale il riquadro rosso)":" (◆: the red box counts)","una lettera è ripetuta":"one letter is repeated","◆ lettere sono ripetute":"◆ letters are repeated"," Righe che non tornano, verranno saltate: ◆.":" Rows that do not match will be skipped: ◆."," Tutto torna.":" Everything matches."," Quelli che esistono già verranno sostituiti.":" Those that already exist will be replaced."," Le righe hanno lettere di grandezza diversa: per avere spessori uguali tieni una grandezza sola e salta le altre.":" The rows have letters of different sizes: for even thickness keep a single size and skip the others."," Immagine piccola: una maiuscola è alta ◆ pixel. Per contorni più precisi chiedila al generatore in 2K o più.":" Small image: a capital is ◆ pixels tall. For sharper outlines ask the generator for 2K or more.","Importa":"Import","Importa ◆ glifi◆":"Import ◆ glyphs◆"," da ◆ fogli":" from ◆ sheets","Caratteri tuoi":"Your characters","Foglio non riconosciuto":"Sheet not recognised","doppione: vale il primo":"duplicate: the first one counts","da sistemare":"to sort out","◆ glifi":"◆ glyphs","Togli ◆":"Remove ◆","Riga ◆, riquadro ◆: ◆":"Row ◆, box ◆: ◆",", solo per misura":", size reference only",", ripetuta":", repeated","nessuna lettera":"no letter","riga ◆ · saltata":"row ◆ · skipped","riga ◆ · ◆":"row ◆ · ◆","In quel riquadro non c'è niente di abbastanza scuro.":"There is nothing dark enough in that box.","Vettorizzo ◆ di ◆…":"Tracing ◆ of ◆…","Vettorizzo…":"Tracing…","Scrivi i caratteri del foglio, una riga di testo per ogni riga di lettere.":"Type the characters on the sheet, one line of text for each row of letters.","Hai scritto ◆ righe con ◆ caratteri, ma nel foglio (senza le righe saltate) ci sono ◆ righe con ◆ glifi.":"You typed ◆ lines with ◆ characters, but the sheet (without the skipped rows) has ◆ rows with ◆ glyphs.","riga ◆◆: ◆ attesi, ◆ trovati":"row ◆◆: ◆ expected, ◆ found","Non trovo lettere: se sono chiare su fondo scuro, spunta «Lettere chiare su fondo scuro».":"I find no letters: if they are light on a dark ground, tick “Light letters on a dark ground”.","Hai saltato tutte le righe.":"You skipped every row.","Per i capilettera, accanto alle maiuscole di sempre: nel font sono le varianti del set 3.":"For drop capitals, alongside the usual ones: in the font they are the alternates of set 3.","Si aggiungono alle lettere di sempre: nel font sono le varianti del set 2.":"Added to the usual letters: in the font they are the alternates of set 2.","Nel font sono legature facoltative: si vedono solo dove chi scrive le attiva.":"In the font these are optional ligatures: they show only where the writer turns them on.","Minuscole":"Lowercase","Cifre":"Figures","Punteggiatura":"Punctuation","Accentate italiane":"Italian accented letters","Apostrofo e virgolette":"Apostrophe and quotes","Segni d'accento":"Accent marks","Lettere speciali":"Special letters","Parentesi e simboli":"Brackets and symbols","Trattini, valute e altri segni":"Dashes, currencies and other marks","Legature":"Ligatures","Forme alternative":"Alternate forms","Lettere con svolazzi":"Swash letters","Legature con svolazzi":"Swash ligatures","Maiuscole ornamentali, A–M":"Ornamental capitals, A–M","Maiuscole ornamentali, N–Z":"Ornamental capitals, N–Z","Accentate":"Accented letters","Punteggiatura e segni":"Punctuation and marks","Legature e varianti":"Ligatures and alternates","Legatura ":"Ligature ","Variante ":"Alternate ","Glifo ":"Glyph ","◆ di ◆":"◆ of ◆","Inserisci un carattere, oppure da 2 a 4 lettere per una legatura (es. fi).":"Enter one character, or 2 to 4 letters for a ligature (e.g. fi).","«◆» comincia dalle sue lettere affiancate: uniscile o ridisegnale.":"“◆” starts from its letters side by side: merge them or redraw them.","«◆» ha già venti varianti, il massimo.":"“◆” already has twenty alternates, the maximum.","«◆» è una copia di ◆: cambiala. Si usa con il set stilistico ◆, e le sue accentate la seguono.":"“◆” is a copy of ◆: change it. It is used with stylistic set ◆, and its accented forms follow it.","Crea una variante di ◆":"Make an alternate of ◆","Glifo «◆» rimosso◆. Annulla ◆.":"Glyph “◆” removed◆. Undo ◆.",", e con lui ◆":", and with it ◆","l'accentata che ne nasce":"the accented letter built from it","le ◆ accentate che ne nascono":"the ◆ accented letters built from it","riporta tutto":"restores everything","lo riporta":"brings it back","È l'unico glifo del font: non si può rimuovere.":"It is the only glyph in the font: it cannot be removed.","Riprendi ◆":"Resume ◆","ancora nessun glifo":"no glyphs yet","Oppure comincia un altro font. Fonderia ne tiene uno alla volta: quello nuovo prende il posto di ◆.":"Or start another font. Fonderia keeps one at a time: the new one replaces ◆.","Continua":"Continue","Qui si gioca: il tuo font non cambia.":"Just for play: your font does not change.","Ora è tua. La puoi finire nell'editor.":"Now it is yours. Finish it in the editor.","In chiaro, le lettere ancora da disegnare.":"In a lighter tone, the letters still to be drawn.","Rimetti la crenatura":"Put the kerning back","Togli la crenatura":"Remove the kerning","Foglie, grazie":"Foliage, serifs","e svolazzi,":"and swashes,","misura":"size","già da scrivere.":"ready to type.","Un blocco pieno, qualche taglio, e il cemento comincia a parlare.":"A solid block, a few cuts, and the concrete starts to speak.","Un carattere da lavoro: si legge, e non si fa notare.":"A working typeface: easy to read, easy to overlook.","Le foglie crescono sulle maiuscole, il testo resta sottile.":"Leaves grow on the capitals while the text stays slender.","Sei abiti attraversano il portico, e la luce cambia a ogni passo.":"Six gowns cross the portico, and the light shifts with every step.","La volpe accende la lanterna e il bosco non fa più paura.":"The fox lights the lantern and the woods are no longer frightening.","Alle 3:33 il palazzo ha un piano in più.":"At 3:33 the building has one more floor.","La barca rientra al porto con il vento di maestrale.":"The boat comes back to harbour on the mistral wind.","Fragile: maneggiare con cura e tenere all'asciutto.":"Fragile: handle with care and keep dry.","Sessanta secondi. Poi non resta in piedi niente.":"Sixty seconds. Then nothing is left standing.","Apri nell'editor":"Open in the editor","Apri nell'editor: ◆":"Open in the editor: ◆","◆, scarica Tavolo":"◆, download Tavolo","Scarica, ◆ KB":"Download, ◆ KB","Uno dei fogli da cui è nato":"One of the sheets it came from","Nel gioco per cui è stato disegnato":"In the game it was drawn for","Lo apro…":"Opening…","Scarica":"Download","Scarica ◆":"Download ◆","Albanese":"Albanian","Alto sorabo":"Upper Sorbian","Asturiano":"Asturian","Basco":"Basque","Basso sorabo":"Lower Sorbian","Bosniaco":"Bosnian","Bretone":"Breton","Catalano":"Catalan","Ceco":"Czech","Cornico":"Cornish","Corso":"Corsican","Croato":"Croatian","Danese":"Danish","Estone":"Estonian","Faroese":"Faroese","Finlandese":"Finnish","Francese":"French","Frisone":"Frisian","Friulano":"Friulian","Gaelico scozzese":"Scottish Gaelic","Galiziano":"Galician","Gallese":"Welsh","Inglese":"English","Irlandese":"Irish","Islandese":"Icelandic","Italiano":"Italian","Lettone":"Latvian","Ligure":"Ligurian","Lituano":"Lithuanian","Lussemburghese":"Luxembourgish","Maltese":"Maltese","Mannese":"Manx","Norvegese":"Norwegian","Occitano":"Occitan","Olandese":"Dutch","Piemontese":"Piedmontese","Polacco":"Polish","Portoghese":"Portuguese","Romancio":"Romansh","Rumeno":"Romanian","Sámi del nord":"Northern Sámi","Sámi di Inari":"Inari Sámi","Sardo":"Sardinian","Serbo latino":"Serbian (Latin)","Siciliano":"Sicilian","Slesiano":"Silesian","Slovacco":"Slovak","Sloveno":"Slovenian","Spagnolo":"Spanish","Svedese":"Swedish","Tedesco":"German","Turco":"Turkish","Ungherese":"Hungarian","Vallone":"Walloon","Veneto":"Venetian","Alfabeto di base":"Basic alphabet","Cifre e punteggiatura":"Figures and punctuation","Simboli comuni":"Common symbols","accento grave":"grave accent","accento acuto":"acute accent","circonflesso":"circumflex","dieresi":"diaeresis","anello":"ring","cediglia":"cedilla","punto sopra":"dot above","doppio acuto":"double acute","trattino medio":"en dash","trattino lungo":"em dash","punto a mezza altezza":"middle dot","punto elenco":"bullet","meno":"minus","Basta l'alfabeto di base":"The basic alphabet is enough","Disegna ◆◆":"Draw ◆◆","Prepara il foglio":"Prepare the sheet","Il foglio «◆» completa ◆ in più.":"The sheet “◆” completes ◆ more.","una lingua":"one language","◆ lingue":"◆ languages","Il foglio più utile adesso è «◆».":"The most useful sheet right now is “◆”.","Servono a tutte":"Needed by all","Sotto ogni lingua, le lettere che mancano. I pulsanti sono i glifi da disegnare: le accentate si compongono da sole.":"Under each language, the letters it lacks. The buttons are the glyphs to draw: accented letters build themselves.","Da completare":"To complete","Per scrivere di tutto":"To write anything","Nessuna lingua li richiede, ma dove mancano si vedono in un altro carattere.":"No language requires them, but where they are missing they show in another typeface.","Complete":"Complete","Complete, tutte le ◆ dell'elenco":"Complete, all ◆ on the list","Iniziare un font nuovo e vuoto? Il progetto attuale viene sostituito: se ti serve, salvalo prima.":"Start a new, empty font? The current project will be replaced: if you need it, save it first.","Font nuovo: genera le lettere da un'immagine o disegnale.":"New font: generate the letters from an image, or draw them.","Apro ◆…":"Opening ◆…","Aprire ◆? Prende il posto di ◆: se ti serve, salvane prima una copia.":"Open ◆? It replaces ◆: if you need it, save a copy first.","Non posso aprire ◆: ◆.":"I cannot open ◆: ◆.","Preparo il file ◆…":"Preparing the ◆ file…","Esportato ◆ (◆ KB).":"Exported ◆ (◆ KB).","Esportazione non riuscita: ◆.":"Export failed: ◆.","◆ Prende il posto di ◆: se ti serve, salvane prima una copia.":"◆ It replaces ◆: if you need it, save a copy first.","il file non risponde (◆)":"the file does not respond (◆)","Aprire ◆?":"Open ◆?","◆ è aperto: cambialo come vuoi, l'originale resta dov'è.":"◆ is open: change it as you like, the original stays where it is.","Non riesco ad aprire ◆: ◆. Controlla la connessione e riprova.":"I cannot open ◆: ◆. Check your connection and try again.","Continuare con questa parola?":"Continue with this word?","La parola è aperta: ogni lettera si disegna qui, accanto alle altre.":"The word is open: every letter is drawn here, next to the others.","Tornare all'inizio? Quello che hai fatto qui non è salvato: prima scarica il progetto con «Salva progetto».":"Back to the start? What you did here is not saved: download the project with “Save project” first.","Non riesco a leggere il lavoro salvato in questo browser (◆). Per non sovrascriverlo il salvataggio automatico è spento: ricarica la pagina, oppure usa «Salva progetto».":"I cannot read the work saved in this browser (◆). To avoid overwriting it, autosave is off: reload the page, or use “Save project”.","Il browser non riesce a salvare il lavoro (◆): scarica il progetto con «Salva progetto».":"The browser cannot save your work (◆): download the project with “Save project”.","Fonderia è già aperta in un'altra scheda: quello che fai qui non si salva da solo. Chiudi l'altra e ricarica questa pagina.":"Fonderia is already open in another tab: what you do here is not saved automatically. Close the other one and reload this page.","NuovoFont":"NewFont","MiaSlab":"MySlab","MioFont":"MyFont","MiaFonderia":"MyFonderia","un glifo ha coordinate non valide":"a glyph has invalid coordinates","un glifo non ha contorni leggibili":"a glyph has no readable outlines","non è un progetto di Fonderia":"it is not a Fonderia project","è stato salvato con una versione più recente di Fonderia":"it was saved with a newer version of Fonderia","il motore dei font non parte: ◆":"the font engine does not start: ◆","errore sconosciuto":"unknown error","non contiene lettere disegnate con dei contorni":"it contains no letters drawn as outlines","è una raccolta di più font: aprine uno solo, come file .ttf o .otf":"it is a collection of several fonts: open a single one, as a .ttf or .otf file","lo zip è troppo grande":"the zip is too large","contiene ◆ UFO: aprine uno solo":"it contains ◆ UFOs: open a single one","contiene ◆ font: estraili e aprine uno solo":"it contains ◆ fonts: extract them and open a single one","non contiene un font né un UFO":"it contains neither a font nor a UFO","non è un font che so leggere, o è rovinato":"it is not a font I can read, or it is damaged","nessun glifo disegnato":"no glyphs drawn","Scrivi una coppia":"Type a pair","◆: torna a seguire ◆":"◆: follow ◆ again","Rimuovi la coppia ◆":"Remove the pair ◆","Nessuna coppia ancora.":"No pairs yet.","◆ con un valore suo":"◆ with its own value","Un'accentata":"One accented pair","◆ coppie di accentate":"◆ accented pairs","Scrivi due caratteri nel campo Coppia.":"Type two characters in the Pair field.","Serve almeno la H (o la I) disegnata come riferimento.":"At least the H (or the I) must be drawn, as a reference.","Margini regolati su ◆ ◆ · ◆ coppie di crenatura calcolate.":"Margins set on ◆ ◆ · ◆ kerning pairs calculated.","◆ coppie di crenatura ricalcolate, margini invariati.":"◆ kerning pairs recalculated, margins unchanged.","Asta":"Stem","Grazia":"Serif","Barra":"Bar","Parte":"Part","una lettera":"one letter","◆ lettere":"◆ letters","Mostra in ◆":"Show in ◆","Metti in ◆":"Put in ◆","Stacca da ◆":"Detach from ◆","Seleziona prima i punti di una grazia o di un'asta: una forma intera, o un tratto con almeno un angolo.":"First select the points of a serif or a stem: a whole shape, or a stretch with at least one corner.","Create ◆ parti, legate anche in altri ◆ glifi. Annulla riporta tutto.":"Created ◆ parts, linked in ◆ other glyphs too. Undo restores everything.","«◆» è anche in ◆: cambiala in una e cambia in tutte. Annulla riporta tutto.":"“◆” is also in ◆: change it in one and it changes in all. Undo restores everything.","un'altra lettera":"another letter","altre ◆ lettere":"◆ other letters","«◆» creata. Nelle altre lettere non ce n'è una uguale: vai in una lettera e premi «Metti in».":"“◆” created. There is no match in the other letters: go to a letter and press “Put in”.","«◆» è un tratto di contorno: seleziona in ◆ i punti che deve sostituire, e premi di nuovo.":"“◆” is a stretch of outline: select the points it should replace in ◆, and press again.","«◆» staccata da ◆: ora qui la cambi senza toccare le altre lettere.":"“◆” detached from ◆: you can now change it here without touching the other letters."," e altri ◆":" and ◆ more","Creare ◆ ◆? Prende il posto di ◆, che viene prima salvato tra i file scaricati.◆":"Create ◆ ◆? It replaces ◆, which is saved to your downloads first.◆"," Nel peso nuovo le parti riutilizzabili diventano disegni normali.":" In the new weight, reusable parts become ordinary drawings.","Creo ◆ ◆…":"Creating ◆ ◆…","Creato ◆ ◆: aste da ◆ a ◆, margini e crenatura rifatti. ◆ è tra i file scaricati.":"Created ◆ ◆: stems from ◆ to ◆, margins and kerning redone. ◆ is in your downloads.","Corretti da soli dove i bordi si sarebbero toccati: ◆.":"Corrected automatically where edges would have touched: ◆.","Da guardare, rimasti più vicini a ◆: ◆.":"Worth a look, still closer to ◆: ◆.","Per un altro peso servono almeno una H, una I o una n disegnate: è da lì che si misurano le aste.":"For another weight you need at least an H, an I or an n: that is where the stems are measured.","Aste da ◆ a ◆":"Stems from ◆ to ◆","Simili":"Similar","Qui non ci sono aste né curve da misurare.":"There are no stems or curves to measure here.","Disegna la lettera: i suoi tratti si misurano da soli, accanto a quelli delle altre.":"Draw the letter: its strokes are measured for you, next to those of the others.","Quasi come le altre, ma non uguale":"Almost like the others, but not equal","Apri ◆: ◆ ◆, nelle lettere simili ◆":"Open ◆: ◆ ◆, in similar letters ◆","e ◆":"and ◆","un'altra":"one more","altre ◆":"◆ more","Aste":"Stems","Curve ai lati":"Side curves","Tratti orizzontali":"Horizontal strokes","Curve sopra e sotto":"Top and bottom curves","Diagonali":"Diagonals","Diagonali sottili":"Thin diagonals"}</script>
+  <script type="module" crossorigin src="/fonderia/assets/main-2MFxNJ9C.js"></script>
+  <link rel="stylesheet" crossorigin href="/fonderia/assets/main-CW0JQxeZ.css">
+</head>
+<body>
+<div id="start" role="main">
+  <nav class="capo" aria-label="This page">
+    <svg class="mark" role="img" aria-label="Fonderia" viewBox="0 -723 3903 735"><use href="#marchio"/></svg>
+    <a href="#racconto">From sheet to font</a>
+    <a href="#caratteri">The nine fonts</a>
+    <a href="#domande">Questions</a>
+    <a id="lingua" href="../" hreflang="it" lang="it">Italiano</a>
+    <button class="scelta" data-come="sImage" id="capoVia">Make a font</button>
+  </nav>
+
+  <section class="apertura" aria-labelledby="startT">
+    <div class="dire" id="startBody">
+      <h1 id="startT">Make a font in your browser</h1>
+      <div class="via">
+        <p id="startNote">Start from a sheet of letters, or draw them yourself. You end up with a file that installs like any other font.</p>
+        <div class="fai" id="startWork" hidden><button class="scelta" id="sResume">Continue</button><button class="piana" id="sCopy">Save a copy</button></div>
+        <p id="startOne" hidden></p>
+        <div class="fai">
+          <button class="scelta" id="sImage">Generate from image</button><i></i>
+          <button class="piana" id="sDraw">Draw from scratch</button>
+          <button class="piana" id="sOpen">Open a file</button>
+          <button class="piana" id="sSample">See the example</button>
+        </div>
+        <p id="startErr" role="alert"></p>
+        <noscript><p>Drawing here needs JavaScript: turn it on and reload the page to begin.</p></noscript>
+      </div>
+    </div>
+    <div class="viva" id="parola"><noscript>Fonderia</noscript></div>
+    <div class="piede">
+      <p id="parolaNota">This is a real drawing: grab a point and pull.</p>
+      <div class="fai" id="parolaFai" hidden><button class="piana" id="pApri">Continue in the editor</button><button class="piana" id="pTorna">Put it back</button></div>
+      <p>No account: fonts and images stay on your device.</p>
+    </div>
+  </section>
+
+  <section class="mio" id="mio" aria-labelledby="mioT" hidden>
+    <h2 id="mioT">Where it stands</h2>
+    <div id="specimen"></div>
+  </section>
+
+  <section class="racconto" id="racconto" aria-labelledby="raccontoT">
+    <div class="scena">
+      <div class="testi">
+        <h2 id="raccontoT">From sheet to font</h2>
+        <ol id="tappe">
+          <li><h3>You load a sheet</h3><p>A scan, a photo, or a sheet drawn by an AI. This is one of the eighteen that Neoclassico came from.</p></li>
+          <li><h3>It finds the letters</h3><p>It finds the rows, straightens photos and names every mark. If it gets one wrong, you fix the box on the image.</p></li>
+          <li><h3>It traces the outlines</h3><p>It reads the greys along the edge, not just the pixels. On these capitals the average distance from the sheet is 0.3 units in a thousand.</p></li>
+          <li><h3>And you type</h3><p>The app takes care of accents, spacing and kerning. All that is left is choosing the words.</p></li>
+        </ol>
+      </div>
+      <canvas id="tavola" role="img" aria-label="The sheet of ornamental capitals for Neoclassico: the app boxes every letter, traces the F and uses it to set a sentence."></canvas>
+    </div>
+  </section>
+
+  <section class="caratteri" id="caratteri" aria-labelledby="caratteriT">
+    <div class="titolo">
+      <h2 id="caratteriT">Nine fonts made here</h2>
+      <p>Some began as a sheet. Tavolo was drawn entirely in the editor and sets this page. Download them, or open them and see how they are built.</p>
+    </div>
+    <form class="prova" id="prova">
+      <label for="provaTesto">Try your own word</label>
+      <input id="provaTesto" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your own word" enterkeyhint="done">
+      <button class="piana" id="provaVia" type="reset" hidden>Show the names</button>
+    </form>
+    <div id="manifesti"></div>
+  </section>
+
+  <section class="editor" aria-labelledby="editorT">
+    <div class="titolo">
+      <h2 id="editorT">A complete drawing table</h2>
+      <p>Pen, shapes, reusable parts, guides, and a whole word open on the sheet, so letters are drawn next to their neighbours.</p>
+    </div>
+    <img class="schermo" id="schermo" src="/fonderia/assets/editor-en-1440-CI4QgC36.webp" srcset="/fonderia/assets/editor-en-1440-CI4QgC36.webp 1440w, /fonderia/assets/editor-en-BtUa3rdK.webp 2880w" sizes="96vw" alt="The Fonderia editor with the ornamental F of Neoclassico open: all glyphs on the left, outline points in the middle, spacing and measurements on the right." width="2880" height="1800" loading="lazy" decoding="async">
+  </section>
+
+  <section class="pesi" aria-labelledby="pesiT">
+    <div class="titolo">
+      <h2 id="pesiT">One drawing, nine weights</h2>
+      <p>From the Regular the app works out the other weights and checks every glyph again. This is the a of Tavolo, with stems from 28 to 208 units.</p>
+    </div>
+    <div id="pesiFila" role="img" aria-label="The letter a of Tavolo in nine weights, from the lightest to the blackest"></div>
+  </section>
+
+  <div class="coppia">
+    <section class="accenti" aria-labelledby="accentiT">
+      <div class="titolo">
+        <h2 id="accentiT">One a, and all the others</h2>
+        <p>Accented letters are built from the letter and the mark, and follow it when it changes. In Tavolo, 159 drawn glyphs make 344, for 56 European languages.</p>
+      </div>
+      <div class="esempio"><p id="accento" aria-hidden="true">à</p><p id="accentoIn" aria-live="polite"></p></div>
+      <div class="segni" id="segni" role="group" aria-label="Choose an accented letter"></div>
+    </section>
+    <section class="crena" aria-labelledby="crenaT">
+      <div class="titolo">
+        <h2 id="crenaT">Spacing, by itself</h2>
+        <p>Sidebearings and kerning come from a rule measured on professional fonts. Where you want to decide, just drag the letter.</p>
+      </div>
+      <p class="grande" id="crenaParola" role="img">AVATAR</p>
+      <button class="scelta" id="crenaVia" aria-pressed="false">Remove the kerning</button>
+    </section>
+  </div>
+
+  <section class="uscita" aria-labelledby="uscitaT">
+    <div class="titolo">
+      <h2 id="uscitaT">Out comes a file you install</h2>
+      <p>Before you export, a check tells you what is missing. Try it with Tavolo, the font on this page: download it and install it.</p>
+    </div>
+    <dl>
+      <div><dt>OTF</dt><dd>To install, and for print</dd></div>
+      <div><dt>TTF</dt><dd>For any computer, Office included</dd></div>
+      <div><dt>WOFF2</dt><dd>For websites, the lightest</dd></div>
+      <div><dt>UFO</dt><dd>For Glyphs, FontLab and RoboFont</dd></div>
+    </dl>
+  </section>
+
+  <section class="domande" id="domande" aria-labelledby="domandeT">
+    <h2 id="domandeT">Questions</h2>
+    <div>
+      <details name="domande" open><summary>What does it cost?</summary><p>Nothing. There is no account, and no limit on fonts or exports.</p></details>
+      <details name="domande"><summary>Where do my images go?</summary><p>They stay on your computer. There is no server: the browser does the work, and the project is saved there. To keep it safe, download a copy.</p></details>
+      <details name="domande"><summary>Do I need an AI?</summary><p>No: you can draw by hand or scan an alphabet. If you want the sheets drawn for you, Fonderia writes the prompts for whichever generator you prefer.</p></details>
+      <details name="domande"><summary>Can I start from an existing font?</summary><p>You can open it and study it. The design or the file may be protected, though: check the licence before you publish or sell a version of it.</p></details>
+      <details name="domande"><summary>Which languages does it cover?</summary><p>Fifty-six European languages written in the Latin alphabet. A list shows which are complete and which letters the others need. Greek and Cyrillic are not there yet.</p></details>
+      <details name="domande"><summary>Does it work on a phone?</summary><p>You can open a font and touch up a letter. To draw a whole alphabet you need a computer and a mouse.</p></details>
+    </div>
+  </section>
+
+  <section class="chiusura" aria-labelledby="chiusuraT">
+    <h2 id="chiusuraT">Start here</h2>
+    <ul>
+      <li><button data-come="sImage"><b>Generate from image</b><span>A photo, a scan, or a sheet drawn by an AI</span></button></li>
+      <li><button data-come="sDraw"><b>Draw from scratch</b><span>An empty font, with pen, shapes and guides</span></button></li>
+      <li><button data-come="sOpen"><b>Open a file</b><span>A project, a TTF, OTF or WOFF, or a zipped UFO</span></button></li>
+      <li><button data-come="sSample"><b>See the example</b><span>A slab with a few letters, to take apart</span></button></li>
+    </ul>
+    <div class="viva" id="colata" aria-hidden="true"></div>
+    <footer>
+      <p>Fonderia is a project by <a href="https://dslv.tech">DSLV</a>.</p>
+      <p>The nine fonts are free to use, under the <a href="https://openfontlicense.org">SIL Open Font License</a>.</p>
+    </footer>
+  </section>
+</div>
+<header>
+  <h1><button id="bHome" title="Back to the start" aria-label="Fonderia, back to the start"><svg aria-hidden="true" viewBox="0 -723 3903 735"><g id="marchio"><path fill="currentColor" d="M0 -686H468V-570H130V0H0zM763 12Q677 12 619 -17.5Q561 -47 532 -108Q503 -169 503 -263Q503 -358 532 -418.5Q561 -479 619 -508.5Q677 -538 763 -538Q850 -538 907.5 -508.5Q965 -479 994 -418.5Q1023 -358 1023 -263Q1023 -169 994 -108Q965 -47 907.5 -17.5Q850 12 763 12ZM763 -88Q811 -88 840.5 -106.5Q870 -125 883.5 -162.5Q897 -200 897 -256V-270Q897 -326 883.5 -363.5Q870 -401 840.5 -419.5Q811 -438 763 -438Q715 -438 685.5 -419.5Q656 -401 642.5 -363.5Q629 -326 629 -270V-256Q629 -200 642.5 -162.5Q656 -125 685.5 -106.5Q715 -88 763 -88ZM1119 0V-526H1221L1231 -456H1238Q1256 -480 1280.5 -498.5Q1305 -517 1336.5 -527.5Q1368 -538 1406 -538Q1456 -538 1494.5 -520Q1533 -502 1555 -462Q1577 -422 1577 -355V0H1454V-333Q1454 -361 1447.5 -379.5Q1441 -398 1428.5 -409.5Q1416 -421 1398 -426Q1380 -431 1358 -431Q1325 -431 1298.5 -415Q1272 -399 1256.5 -371Q1241 -343 1241 -306V0ZM1878 12Q1814 12 1767 -17Q1720 -46 1694.5 -107Q1669 -168 1669 -264Q1669 -359 1695 -419.5Q1721 -480 1767 -509Q1813 -538 1871 -538Q1907 -538 1937 -530Q1967 -522 1990 -505.5Q2013 -489 2029 -465H2035V-723H2157V0H2056L2046 -70H2039Q2014 -29 1971.5 -8.5Q1929 12 1878 12ZM1916 -93Q1958 -93 1984 -112Q2010 -131 2022.5 -167Q2035 -203 2035 -255V-268Q2035 -307 2028 -338Q2021 -369 2006.5 -390Q1992 -411 1969.5 -422Q1947 -433 1916 -433Q1871 -433 1844.5 -415.5Q1818 -398 1806.5 -361.5Q1795 -325 1795 -269V-255Q1795 -200 1806.5 -164Q1818 -128 1844.5 -110.5Q1871 -93 1916 -93ZM2505 12Q2421 12 2365 -17.5Q2309 -47 2281 -108Q2253 -169 2253 -263Q2253 -358 2281 -418.5Q2309 -479 2365 -508.5Q2421 -538 2505 -538Q2581 -538 2632.5 -509.5Q2684 -481 2710 -422Q2736 -363 2736 -269V-233H2378Q2380 -184 2393 -150.5Q2406 -117 2433.5 -100.5Q2461 -84 2506 -84Q2529 -84 2549 -90Q2569 -96 2584 -108.5Q2599 -121 2607.5 -140Q2616 -159 2616 -184H2736Q2736 -134 2718.5 -97Q2701 -60 2669.5 -36Q2638 -12 2596 0Q2554 12 2505 12ZM2380 -319H2609Q2609 -352 2601.5 -375Q2594 -398 2580.5 -413Q2567 -428 2548 -434.5Q2529 -441 2505 -441Q2466 -441 2439.5 -428Q2413 -415 2399 -388Q2385 -361 2380 -319ZM2832 0V-526H2934L2944 -443H2951Q2961 -468 2975.5 -489.5Q2990 -511 3013 -524.5Q3036 -538 3069 -538Q3085 -538 3098.5 -535Q3112 -532 3119 -529V-414H3082Q3051 -414 3027 -405.5Q3003 -397 2986.5 -379Q2970 -361 2962 -334Q2954 -307 2954 -271V0ZM3186 -607V-723H3308V-607ZM3186 0V-526H3308V0ZM3565 12Q3543 12 3514.5 6.5Q3486 1 3459.5 -14Q3433 -29 3416 -58.5Q3399 -88 3399 -136Q3399 -190 3423 -225.5Q3447 -261 3490.5 -281.5Q3534 -302 3594.5 -310.5Q3655 -319 3727 -319V-362Q3727 -385 3720 -403Q3713 -421 3694.5 -431.5Q3676 -442 3639 -442Q3602 -442 3581 -433Q3560 -424 3552 -411Q3544 -398 3544 -384V-370H3426Q3425 -375 3425 -380Q3425 -385 3425 -392Q3425 -437 3452 -470Q3479 -503 3527 -520.5Q3575 -538 3638 -538Q3710 -538 3756.5 -518Q3803 -498 3826 -461Q3849 -424 3849 -371V-123Q3849 -104 3860 -96Q3871 -88 3884 -88H3916V-4Q3906 0 3887 5.5Q3868 11 3840 11Q3814 11 3793.5 2.5Q3773 -6 3759 -22Q3745 -38 3739 -60H3733Q3716 -39 3692.5 -22.5Q3669 -6 3637.5 3Q3606 12 3565 12ZM3602 -88Q3632 -88 3655.5 -97Q3679 -106 3694.5 -122Q3710 -138 3718.5 -161Q3727 -184 3727 -211V-235Q3672 -235 3625.5 -228Q3579 -221 3551.5 -202Q3524 -183 3524 -148Q3524 -130 3532.5 -116.5Q3541 -103 3558.5 -95.5Q3576 -88 3602 -88Z"/><circle fill="var(--red)" cx="314" cy="-312" r="107"/></g></svg></button></h1>
+  <label class="in">Family <input id="fname" maxlength="40"></label>
+  <label class="in">Style <select id="fWeight"><option value="100">Thin 100</option><option value="200">ExtraLight 200</option><option value="300">Light 300</option><option value="400">Regular 400</option><option value="500">Medium 500</option><option value="600">SemiBold 600</option><option value="700">Bold 700</option><option value="800">ExtraBold 800</option><option value="900">Black 900</option></select></label>
+  <label class="chk"><input type="checkbox" id="fItalic"> Italic</label>
+  <button class="quiet" id="bWeights" popovertarget="weights">More weights</button>
+  <div id="weights" class="menu" popover></div>
+  <div class="tools">
+    <button class="ico" id="bTheme" popovertarget="themes" data-tip="Light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>Light or dark theme</span></button>
+    <div id="themes" class="menu" popover>
+      <button data-tema="">Same as the computer<span>Follows the system theme, even when it changes by itself in the evening.</span></button>
+      <button data-tema="light">Light</button>
+      <button data-tema="dark">Dark</button>
+    </div>
+    <button class="quiet" id="bNew">New font</button>
+    <button class="quiet" id="bOpen" popovertarget="opens">Open</button>
+    <input type="file" id="fOpen" accept=".json,.ttf,.otf,.woff,.woff2,.ufoz,.zip" hidden><input type="file" id="fFolder" webkitdirectory hidden>
+    <div id="opens" class="menu" popover>
+      <button id="bOpenFile">A project or a font<span>A .fonderia.json, TTF, OTF or WOFF file, or a zipped UFO.</span></button>
+      <button id="bOpenFolder">A UFO folder<span>A font begun in FontLab, RoboFont, Glyphs or FontForge.</span></button>
+    </div>
+    <button class="quiet" id="bSave">Save project</button>
+    <button id="bExport" popovertarget="formats">Export</button>
+    <button class="pri" id="bImp">Generate from image</button>
+    <div id="formats" class="menu" popover>
+      <section id="check" aria-label="Font check"></section>
+      <button data-format="otf">OTF<span>To install, and for print. Original curves.</span></button>
+      <button data-format="ttf">TTF<span>Installs anywhere, Office included.</span></button>
+      <button data-format="woff2">WOFF2<span>For websites: the lightest file.</span></button>
+      <button data-format="woff">WOFF<span>For websites that must support old browsers.</span></button>
+      <button data-format="ufo">UFO<span>To carry on in another drawing program. Shapes still separate.</span></button>
+    </div>
+  </div>
+</header>
+<p id="unsaved" role="alert" hidden></p>
+<dialog id="imp" class="dlg" aria-labelledby="impT">
+  <div class="imphead"><h2 id="impT">Generate from image</h2>
+    <div class="steps" role="group" aria-label="Steps"><button data-step="prompt" class="act" aria-pressed="true">1. Prompt</button><button data-step="image" aria-pressed="false">2. Image</button></div>
+    <button class="quiet" id="iClose">Close</button></div>
+  <div class="impgrid">
+    <div class="impside">
+      <label>Sheet <select id="iSheet" aria-describedby="iSheetHint"></select></label>
+      <p id="iSheetHint" class="note" hidden></p>
+      <section id="iStepPrompt">
+        <label>Style <select data-brief="style"></select></label>
+        <div class="pairs">
+          <label>Contrast <select data-brief="contrast"></select></label>
+          <label><span id="iDetailName">Serifs</span> <select data-brief="detail"></select></label>
+          <label>Proportions <select data-brief="width"></select></label>
+          <label>Lowercase <select data-brief="xheight"></select></label>
+          <label>Period <select data-brief="period"></select></label>
+          <label>Use <select data-brief="use"></select></label>
+          <label>Weight <select id="iWeight"></select></label>
+          <label class="chk"><input type="checkbox" id="iItalic"> Italic</label>
+        </div>
+        <label>Other details, in your own words
+          <textarea id="iNotes" spellcheck="false" maxlength="2000" placeholder="e.g. the R has a straight leg, the g is double-storey, corners slightly softened"></textarea></label>
+        <label>How you ask the generator <select id="iLink">
+          <option value="new">First request, description only</option>
+          <option value="chat">In the same chat as the previous sheets</option>
+          <option value="attached">Attaching a finished sheet</option></select></label>
+        <p id="iLinkHint" class="note"></p>
+      </section>
+      <section id="iStepImage" hidden>
+        <div class="field"><div class="row mid"><label class="btn" for="iFile">Choose images…</label><input type="file" id="iFile" accept="image/*" multiple hidden></div>
+          <p class="note">Several sheets at once is fine: each one is recognised by itself.</p></div>
+        <ul id="iList" aria-label="Loaded sheets"></ul>
+        <p id="iRights" class="note" hidden>Are these letters from an existing typeface? The design or its font may be protected: using, publishing or selling a copy may need the author's permission. Check the licence, or start from a work in the public domain.</p>
+        <p id="iMsg" class="note" role="status"></p>
+        <button class="pri" id="iGo" disabled>Import</button>
+        <div class="field"><label>Characters on the sheet
+          <textarea id="iChars" spellcheck="false" aria-describedby="iCharsHint"></textarea></label>
+          <p id="iCharsHint" class="note">One line of text for each row of letters; spaces are ignored. <code>[H]</code> only sets the scale and is not imported; <code>f_i</code> is a ligature, a single glyph for fi; <code>a.ss01</code> an alternate form of a.</p></div>
+        <label>Rows to skip (titles, sample words) <input id="iSkip" placeholder="e.g. 1, 6"></label>
+        <label class="chk" id="iInvBox"><input type="checkbox" id="iInv"> Light letters on a dark ground</label>
+        <label class="chk" id="iFlatBox" hidden><input type="checkbox" id="iFlat" checked> Straighten the photo</label>
+        <div class="field"><label>Curve tolerance <input type="number" id="iTol" placeholder="auto" min="2" max="40" aria-describedby="iTolHint"></label>
+          <p id="iTolHint" class="note">Leave it empty and Fonderia picks it from the resolution and sharpness of the image. In units per 1000: low is more faithful, with more points; high gives simpler curves.</p></div>
+      </section>
+    </div>
+    <div id="iPromptPane">
+      <div class="row mid"><button class="pri" id="iCopy">Copy prompt</button><p id="iCopied" class="note" role="status">Works with any image generator.</p></div>
+      <pre id="iPrompt"></pre>
+    </div>
+    <div id="iView" hidden>
+      <div id="iFix" hidden>
+        <p id="iFixHint" class="note">Click a box to change its letter. Drag on the image to draw a new one.</p>
+        <div id="iFixOne" class="row mid" hidden><label class="in">Letter <input id="iLetter" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="iLetterHint"></label>
+          <button id="iOff">Exclude</button><span id="iLetterHint" class="note"><kbd>Enter</kbd> moves to the next box</span></div>
+        <div class="row mid"><button class="quiet" id="iUndo" hidden>Undo correction</button><button class="quiet" id="iDraw" aria-pressed="false">Draw a box</button></div>
+      </div>
+      <div id="iPage" hidden><canvas id="iCv"></canvas><div id="iBoxes"></div></div>
+      <div id="iEmpty"><p>Drop your letter sheets here</p><p>Generated images, photos or scans, with the letters set out in rows. You will see every glyph found, with the character it will be given, and you can correct it.</p></div>
+    </div>
+  </div>
+</dialog>
+<main>
+  <section class="glyphs" aria-label="Glyphs and languages in the font">
+    <div class="lists"><div class="steps" role="group" aria-label="List"><button data-list="glyphs" class="act" aria-pressed="true">Glyphs <small id="gCount"></small></button><button data-list="langs" aria-pressed="false">Languages <small id="lCount"></small></button></div></div>
+    <div class="drawer" id="drawer"></div>
+    <div class="langs" id="langs" hidden></div>
+    <div class="add" id="add">
+      <label>New character or ligature <input id="newCh" maxlength="6" autocomplete="off"></label>
+      <button id="bAdd">Add</button><button class="quiet" id="bDel">Remove</button>
+      <button id="bVar" hidden></button>
+    </div>
+  </section>
+
+  <section class="sheet" aria-label="Drawing">
+    <div class="bar">
+      <div class="big" id="cur">A</div>
+      <div class="group" role="group" aria-label="Tools">
+        <button class="ico" data-tool="sel" data-tip="Select · V"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></svg><span>Select</span></button>
+        <button class="ico" data-tool="pen" data-tip="Pen · P"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18M2.3 2.3l7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg><span>Pen</span></button>
+        <button class="ico" data-tool="rect" data-tip="Rectangle · R"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/></svg><span>Rectangle</span></button>
+        <button class="ico" data-tool="ell" data-tip="Ellipse · E"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg><span>Ellipse</span></button>
+        <button class="ico" data-tool="measure" data-tip="Measure thickness · M"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0zM14.5 12.5l2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg><span>Measure</span></button>
+      </div>
+      <div class="group" role="group" aria-label="Edits">
+        <button class="ico" id="bUndo" data-tip="Undo · Ctrl Z"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Undo</span></button>
+        <button class="ico" id="bRedo" data-tip="Redo · Ctrl Shift Z"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>Redo</span></button>
+        <button class="ico" id="bSmooth" data-tip="Curve or corner · double-click the point"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 17A12 12 0 0 1 17 5"/></svg><span>Curve / corner</span></button>
+        <button class="ico" id="bFlipH" data-tip="Flip horizontally"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 5-5 5zM21 7l-5 5 5 5zM12 20v2M12 14v2M12 8v2M12 2v2"/></svg><span>Flip ↔</span></button>
+        <button class="ico" id="bFlipV" data-tip="Flip vertically"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 3-5 5-5-5zM17 21l-5-5-5 5zM4 12H2M10 12H8M16 12h-2M22 12h-2"/></svg><span>Flip ↕</span></button>
+        <button class="ico" id="bDelSel" data-tip="Delete the selection · Del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg><span>Delete</span></button>
+      </div>
+      <div class="group" role="group" aria-label="Shapes">
+        <button class="ico" id="bUnite" data-tip="Merge touching shapes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3a1 1 0 0 0 1 1h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-3a1 1 0 0 0-1-1z"/></svg><span>Merge</span></button>
+        <button class="ico" id="bSubtract" data-tip="Subtract the selection from the other shapes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 22a2 2 0 0 1-2-2M16 22h-2M16 4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-5a2 2 0 0 1 2-2h5a1 1 0 0 0 1-1zM20 8a2 2 0 0 1 2 2M22 14v2M22 20a2 2 0 0 1-2 2"/></svg><span>Subtract</span></button>
+        <button class="ico" id="bIntersect" data-tip="Keep only the shared area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 22a2 2 0 0 1-2-2M14 2a2 2 0 0 1 2 2M16 22h-2M2 10V8M2 4a2 2 0 0 1 2-2M20 8a2 2 0 0 1 2 2M22 14v2M22 20a2 2 0 0 1-2 2M4 16a2 2 0 0 1-2-2M8 10a2 2 0 0 1 2-2h5a1 1 0 0 1 1 1v5a2 2 0 0 1-2 2H9a1 1 0 0 1-1-1zM8 2h2"/></svg><span>Intersect</span></button>
+      </div>
+      <div class="group" role="group" aria-label="View">
+        <button class="ico" id="bFit" data-tip="Fit the view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>Fit view</span></button>
+        <button class="ico" id="bGuide" data-tip="Guide at the height of the chosen points · G"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M8 8l4-4 4 4M16 16l-4 4-4-4"/></svg><span>Guide</span></button>
+        <label class="ico" data-tip="Fill: the letter without points"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0zM5 2l5 5M2 13h15M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4"/></svg><input type="checkbox" id="fillOn"><span>Fill</span></label>
+        <label class="ico" data-tip="10-unit grid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><input type="checkbox" id="snapOn" checked><span>10-unit grid</span></label>
+      </div>
+      <button class="ico" id="bHelp" popovertarget="help" data-tip="Controls"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg><span>Controls</span></button>
+      <div id="help" popover>
+        <h2>Drawing table controls</h2>
+        <dl>
+          <dt>Pen</dt><dd>Click: corner point. Click and drag: curve point. Click the last point again and the next side starts straight; drag, and the curve starts off in another direction. Click the first point or press <kbd>Enter</kbd> to close the outline.</dd>
+          <dt>Select</dt><dd>Drag points, handles or whole shapes. With <kbd>Alt</kbd> a handle moves on its own and makes a corner; bring it back to its point and it disappears. Double-click a point: curve or corner. Double-click a segment: adds a point.</dd>
+          <dt>Box</dt><dd>Around the chosen points: the small squares scale, the knob rotates. <kbd>Shift</kbd> keeps the proportions, or rotates in steps of 15°; <kbd>Ctrl</kbd> on a side slants; on a Mac, <kbd>Cmd</kbd>.</dd>
+          <dt>Align</dt><dd>Several shapes align to one another, a single one to the rest of the letter, the whole letter to its width.</dd>
+          <dt>Parts</dt><dd>Blue strokes are parts: the same serif or stem in several letters. Change the points and they change everywhere. Moving, turning or flipping a part, or transforming the whole letter, only applies there.</dd>
+          <dt>Shapes</dt><dd>Merge fuses the selected shapes with those they touch; with no selection, all of them. Subtract and Intersect use the selected shape as a cutter: draw it over the others and press the button.</dd>
+          <dt>Word</dt><dd>Type it above the sheet, or double-click a word in the preview. Click a letter, or use the arrows, to open it. Choose a letter from the list that is not in the word and it is tried in place of the open one.</dd>
+          <dt>Spacing</dt><dd>The red lines are the letter's sidebearings, wherever it appears. Drag a neighbouring letter instead for kerning, which applies to that pair only; from the keyboard, <kbd>Alt</kbd> and the arrows move it closer to or further from the previous letter.</dd>
+          <dt>Measure</dt><dd>With <kbd>M</kbd> the strokes of the letter show their thickness. Point at black or white, even between two letters, to measure there; drag to draw a line, with <kbd>Shift</kbd> to keep it straight.</dd>
+          <dt>Guides</dt><dd><kbd>G</kbd> puts a guide at the height of the chosen points, in every letter. Drag to move it; off the sheet, or with a double-click, it disappears. Points you drag snap to guides, metrics and other points.</dd>
+          <dt>Anchors</dt><dd>Blue diamonds show where accents, cedilla and ogonek go. Drag one to move them in every letter that uses them; double-click to return it to its calculated place.</dd>
+          <dt>Keyboard</dt><dd><kbd>Ctrl C</kbd> <kbd>Ctrl V</kbd> copy shapes between glyphs. <kbd>Ctrl A</kbd> selects everything. Arrows move by 1, with <kbd>Shift</kbd> by 10.</dd>
+          <dt>View</dt><dd>Wheel: zoom. <kbd>Space</kbd> and drag: moves the sheet.</dd>
+          <dt>Holes</dt><dd>An outline entirely inside another becomes a hole, automatically.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="bar spacing" role="group" aria-label="Word and spacing">
+      <label class="in">Word <input type="search" id="word" list="words" maxlength="40" placeholder="Letter only" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <datalist id="words"></datalist>
+      <span class="note" id="wordNote" role="status"></span>
+      <label class="in">Left margin <input type="number" id="sbL"></label>
+      <label class="in">right <input type="number" id="sbR" aria-label="Right margin"></label>
+      <label class="in">Width <input type="number" id="adv"></label>
+    </div>
+    <div class="stage"><canvas id="cv"></canvas>
+      <div id="made" hidden><span id="madeOf"></span><button id="bCompose" hidden></button></div>
+      <p id="msg" role="status"></p></div>
+  </section>
+
+  <section class="proof" aria-labelledby="proofT">
+    <div class="bar">
+      <h2 id="proofT">Live preview</h2>
+      <label class="in">Size <input type="range" id="sz" min="14" max="140" value="48"><output id="szV" for="sz">48px</output></label>
+      <label class="chk"><input type="checkbox" id="dligOn" checked> Optional ligatures</label>
+      <label class="chk" id="tnumBox" hidden><input type="checkbox" id="tnumOn"> Tabular figures</label>
+      <label class="in" id="ssBox" hidden>Alternates <select id="ssOn"></select></label>
+    </div>
+    <textarea id="prev" class="dlig" spellcheck="false" aria-label="Sample text">HOTEL TITLE
+onion in oil
+The paper goes to press tomorrow
+First flight, affluent office: Theodor and Victor respect the strict staff</textarea>
+    <div class="foot"><p id="fontState" role="status"></p><p class="note">This is the font you export. An empty box is a missing letter; double-click a word to bring it to the table.</p></div>
+  </section>
+
+  <aside class="side" aria-label="Font settings">
+    <section aria-labelledby="selT">
+      <h2 id="selT">Measurements <small id="selN"></small></h2>
+      <div class="metrics">
+        <label>X <input type="number" id="selX"></label><label>Width <input type="number" id="selW" min="1"></label><label>Rotation ° <input type="number" id="selRot" step="any"></label>
+        <label>Y <input type="number" id="selY"></label><label>Height <input type="number" id="selH" min="1"></label><label>Slant ° <input type="number" id="selLean" step="any" min="-60" max="60"></label>
+      </div>
+      <div class="aligns" role="group" aria-label="Align">
+          <button class="ico" data-align="x -1" data-tip="Align left"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="9" height="6" x="6" y="14" rx="2"/><rect width="16" height="6" x="6" y="4" rx="2"/><path d="M2 2v20"/></svg><span>Align left</span></button>
+          <button class="ico" data-align="x 0" data-tip="Centre horizontally"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 10H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4M16 10h4a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-4M8 20H7a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h1M16 14h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1"/></svg><span>Centre horizontally</span></button>
+          <button class="ico" data-align="x 1" data-tip="Align right"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="6" x="2" y="4" rx="2"/><rect width="9" height="6" x="9" y="14" rx="2"/><path d="M22 22V2"/></svg><span>Align right</span></button>
+          <button class="ico" data-align="y 1" data-tip="Align top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="6" height="16" x="4" y="6" rx="2"/><rect width="6" height="9" x="14" y="6" rx="2"/><path d="M22 2H2"/></svg><span>Align top</span></button>
+          <button class="ico" data-align="y 0" data-tip="Centre vertically"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M10 16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4M10 8V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4M20 16v1a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-1M14 8V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"/></svg><span>Centre vertically</span></button>
+          <button class="ico" data-align="y -1" data-tip="Align bottom"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="6" height="16" x="4" y="2" rx="2"/><rect width="6" height="9" x="14" y="9" rx="2"/><path d="M22 22H2"/></svg><span>Align bottom</span></button>
+      </div>
+    </section>
+    <section aria-labelledby="thickT">
+      <h2 id="thickT">Thickness</h2>
+      <table id="thick" hidden><thead><tr><td></td><th scope="col">Here</th><th scope="col" id="thickHead">Similar</th></tr></thead><tbody id="thickRows"></tbody></table>
+      <p class="note" id="thickNone">Draw the letter: its strokes are measured for you, next to those of the others.</p>
+      <label>Compare with another letter <input id="cmp" list="cmpList" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <datalist id="cmpList"></datalist>
+      <div id="oddBox" hidden><p class="note">Almost like the others, but not equal:</p><div class="draw" id="oddList"></div><p class="note" id="oddMore" hidden></p></div>
+    </section>
+    <section aria-labelledby="partT">
+      <h2 id="partT">Parts</h2>
+      <p class="note" id="partHint">A serif or a stem you change in one letter and it changes in all. Choose its points on the table and create the part: matching shapes are found for you.</p>
+      <div id="partList"></div>
+      <button id="bPart">Create from selection</button>
+    </section>
+    <section>
+      <h2>Metrics <small>units per 1000</small></h2>
+      <div class="metrics">
+        <label>Ascenders <input type="number" id="mAsc"></label><label>Capitals <input type="number" id="mCap"></label>
+        <label>x-height <input type="number" id="mXh"></label><label>Descenders <input type="number" id="mDesc"></label>
+        <label>Space <input type="number" id="mSp"></label>
+      </div>
+    </section>
+    <section>
+      <h2>Model to trace</h2>
+      <label>System font under the drawing <input id="tplFam" list="fams"></label>
+      <datalist id="fams"><option>Georgia</option><option>Times New Roman</option><option>Rockwell</option><option>Courier New</option><option>Didot</option><option>Baskerville</option><option>American Typewriter</option><option>Palatino</option><option>serif</option></datalist>
+      <div class="row mid">
+        <label class="btn" for="imgIn">Image…</label><input type="file" id="imgIn" accept="image/*" hidden>
+        <button class="quiet" id="imgClr">Remove</button>
+        <label class="chk"><input type="checkbox" id="tplOn" checked> Show</label>
+      </div>
+      <p class="note">The image, sketch or scan, applies to the current glyph only.</p>
+    </section>
+    <section class="kern">
+      <h2>Kerning</h2>
+      <p class="note">Spacing and kerning are worked out for you when you import a sheet and when you finish drawing a letter: the app then keeps them, until you change a margin by hand. Recalculating redoes every margin and keeps the pairs you decided.</p>
+      <div class="row">
+        <button id="kAuto">Recalculate spacing and kerning</button>
+        <button id="kRestore" hidden>Restore previous pairs</button>
+        <button class="quiet" id="kClear">Remove all</button>
+      </div>
+      <div class="pair">
+        <label>Pair <input id="kPair" maxlength="2" list="kCommon"></label>
+        <label>Value <input type="number" id="kVal" step="5" aria-describedby="kHint"></label>
+        <button id="kMinus" aria-label="Closer by 10">−10</button><button id="kPlus" aria-label="Further by 10">+10</button>
+      </div>
+      <datalist id="kCommon"><option>AV</option><option>AT</option><option>AY</option><option>AW</option><option>LT</option><option>LV</option><option>LY</option><option>PA</option><option>TA</option><option>To</option><option>Ta</option><option>Te</option><option>Ty</option><option>VA</option><option>Vo</option><option>Va</option><option>WA</option><option>YA</option><option>Yo</option><option>FA</option><option>r.</option><option>y.</option><option>T.</option><option>V.</option><option>L’</option></datalist>
+      <p class="note" id="kHint">A negative value moves them closer, a positive one apart. It also applies to the accented forms of both letters.</p>
+      <div class="kprev" id="kPrev"></div>
+      <div class="klist" id="kList"></div>
+    </section>
+  </aside>
+</main>
+</body>
+</html>

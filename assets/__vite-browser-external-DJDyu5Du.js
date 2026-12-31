@@ -1,0 +1,1 @@
+import{t}from"./motore.worker-1zUzKl7P.js";var e=/* @__PURE__ */ t(((t,e)=>{e.exports={}}));export default e();

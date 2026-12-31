@@ -1,43 +1,184 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" class="ingresso">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fonderia</title>
+<title>Fonderia, crea un font nel browser</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonderia/assets/DSLVTavolo-Regular-Baa1tm_O.woff2">
 <link rel="icon" type="image/svg+xml" href="/fonderia/icona.svg">
-<meta name="description" content="Crea un font da un'immagine o disegnandolo, nel browser.">
+<meta name="description" content="Una fonderia di caratteri nel browser: da un foglio di lettere, o da un disegno, a un font che si installa. Gratis, senza account.">
+<meta name="theme-color" content="#ff4326">
+<link rel="canonical" href="https://dslv-tech.github.io/fonderia/">
+<link rel="alternate" hreflang="it" href="https://dslv-tech.github.io/fonderia/">
+<link rel="alternate" hreflang="en" href="https://dslv-tech.github.io/fonderia/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Fonderia, crea un font nel browser">
+<meta property="og:description" content="Da un foglio di lettere, o da un disegno, a un font che si installa. Gratis, senza account.">
+<meta property="og:url" content="https://dslv-tech.github.io/fonderia/">
+<meta property="og:image" content="https://dslv-tech.github.io/fonderia/anteprima.png">
+<meta name="twitter:card" content="summary_large_image">
 <script>try{const t=localStorage.getItem('fonderia.tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-<script>try{if(!sessionStorage.getItem('fonderia.entrato'))document.documentElement.className='ingresso'}catch{}</script>
-  <script type="module" crossorigin src="/fonderia/assets/index-BoMZk79v.js"></script>
-  <link rel="stylesheet" crossorigin href="/fonderia/assets/index-M6nuE0tM.css">
+<!-- ingresso: si vede la pagina iniziale; c'è già, così la vede anche chi ha JavaScript spento. torna: c'è forse un lavoro salvato, e il titolo aspetta di saperlo. moto: le parti possono
+     entrare con un movimento; se il programma non parte entro qualche secondo, tutto torna visibile. attesa: il pulsante premuto
+     prima che il programma sia pronto; lo preme main.ts appena può -->
+<script>{const c=document.documentElement.classList;try{if(sessionStorage.getItem('fonderia.entrato'))c.remove('ingresso');if(localStorage.getItem('fonderia.torna'))c.add('torna')}catch{}
+if(matchMedia('(prefers-reduced-motion:no-preference)').matches)c.add('moto');setTimeout(()=>{if(!c.contains('pronta'))c.remove('moto','torna')},6000)}
+window.attesa={};addEventListener('click',e=>{const b=window.attesa&&e.target.closest('#start button');if(b){e.stopPropagation();window.attesa.b=b}},true)</script>
+  <script type="module" crossorigin src="/fonderia/assets/main-2MFxNJ9C.js"></script>
+  <link rel="stylesheet" crossorigin href="/fonderia/assets/main-CW0JQxeZ.css">
 </head>
 <body>
-<section id="start" aria-labelledby="startT">
-  <div class="entry">
+<div id="start" role="main">
+  <nav class="capo" aria-label="Questa pagina">
     <svg class="mark" role="img" aria-label="Fonderia" viewBox="0 -723 3903 735"><use href="#marchio"/></svg>
-    <div id="startBody" hidden>
+    <a href="#racconto">Dal foglio al font</a>
+    <a href="#caratteri">I nove font</a>
+    <a href="#domande">Domande</a>
+    <a id="lingua" href="en/" hreflang="en" lang="en">English</a>
+    <button class="scelta" data-come="sImage" id="capoVia">Crea un font</button>
+  </nav>
+
+  <section class="apertura" aria-labelledby="startT">
+    <div class="dire" id="startBody">
       <h1 id="startT">Crea un font nel browser</h1>
-      <p id="startNote">Parti da un'immagine di lettere o disegnale tu. Alla fine lo esporti e lo installi come ogni altro font.</p>
-      <div class="row" id="startWork" hidden><button class="pri" id="sResume">Continua</button><button id="sCopy">Salva una copia</button></div>
-      <h2 id="startNew" hidden>Comincia un altro font</h2>
-      <p class="note" id="startOne" hidden></p>
-      <div class="ways">
-        <button id="sImage">Genera da immagine<span>Da una foto, una scansione o un foglio di lettere fatto disegnare da un'IA.</span></button>
-        <button id="sDraw">Disegna da zero<span>Un font vuoto, con la penna, le forme e le guide.</span></button>
-        <button id="sOpen">Apri un progetto o un font<span>Un file .fonderia.json, TTF, OTF, WOFF o un UFO compresso.</span></button>
-        <button id="sSample">Guarda l'esempio<span>Uno slab con poche lettere già disegnate, da smontare.</span></button>
+      <div class="via">
+        <p id="startNote">Parti da un foglio di lettere o disegnale tu. Alla fine esce un file che si installa come ogni altro font.</p>
+        <div class="fai" id="startWork" hidden><button class="scelta" id="sResume">Continua</button><button class="piana" id="sCopy">Salva una copia</button></div>
+        <p id="startOne" hidden></p>
+        <div class="fai">
+          <button class="scelta" id="sImage">Genera da immagine</button><i></i>
+          <button class="piana" id="sDraw">Disegna da zero</button>
+          <button class="piana" id="sOpen">Apri un file</button>
+          <button class="piana" id="sSample">Guarda l'esempio</button>
+        </div>
+        <p id="startErr" role="alert"></p>
+        <noscript><p>Qui si disegna con JavaScript: attivalo e ricarica la pagina per cominciare.</p></noscript>
       </div>
-      <p class="err" id="startErr" role="alert"></p>
     </div>
-    <p class="note">Niente account: font e immagini restano su questo computer.</p>
+    <div class="viva" id="parola"><noscript>Fonderia</noscript></div>
+    <div class="piede">
+      <p id="parolaNota">È un disegno vero: prendi un punto e tiralo.</p>
+      <div class="fai" id="parolaFai" hidden><button class="piana" id="pApri">Continua nell'editor</button><button class="piana" id="pTorna">Rimetti a posto</button></div>
+      <p>Niente account: font e immagini restano sul tuo dispositivo.</p>
+    </div>
+  </section>
+
+  <section class="mio" id="mio" aria-labelledby="mioT" hidden>
+    <h2 id="mioT">A che punto è</h2>
+    <div id="specimen"></div>
+  </section>
+
+  <section class="racconto" id="racconto" aria-labelledby="raccontoT">
+    <div class="scena">
+      <div class="testi">
+        <h2 id="raccontoT">Dal foglio al font</h2>
+        <ol id="tappe">
+          <li><h3>Carichi un foglio</h3><p>Una scansione, una foto o un foglio fatto disegnare a un'IA. Questo è uno dei diciotto da cui è nato Neoclassico.</p></li>
+          <li><h3>Riconosce le lettere</h3><p>Trova le righe, raddrizza le foto e dà un nome a ogni segno. Se sbaglia, correggi il riquadro sull'immagine.</p></li>
+          <li><h3>Ricalca i contorni</h3><p>Legge i grigi del bordo, non solo i pixel. Su queste maiuscole lo scarto medio dal foglio è di 0,3 unità su mille.</p></li>
+          <li><h3>E si scrive</h3><p>Accenti, margini e crenatura li fa l'app. Quello che resta da fare è scegliere le parole.</p></li>
+        </ol>
+      </div>
+      <canvas id="tavola" role="img" aria-label="Il foglio delle maiuscole ornamentali di Neoclassico: l'app riquadra ogni lettera, ricalca la F e la usa per scrivere una frase."></canvas>
+    </div>
+  </section>
+
+  <section class="caratteri" id="caratteri" aria-labelledby="caratteriT">
+    <div class="titolo">
+      <h2 id="caratteriT">Nove font usciti da qui</h2>
+      <p>Alcuni nascono da un foglio, Tavolo è disegnato tutto nell'editor e ha composto questa pagina. Scaricali, oppure aprili e guarda come sono fatti.</p>
+    </div>
+    <form class="prova" id="prova">
+      <label for="provaTesto">Provali con la tua parola</label>
+      <input id="provaTesto" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Scrivi la tua parola" enterkeyhint="done">
+      <button class="piana" id="provaVia" type="reset" hidden>Rimetti i nomi</button>
+    </form>
+    <div id="manifesti"></div>
+  </section>
+
+  <section class="editor" aria-labelledby="editorT">
+    <div class="titolo">
+      <h2 id="editorT">Un tavolo da disegno intero</h2>
+      <p>Penna, forme, parti riutilizzabili, guide e una parola aperta sul foglio, così le lettere si disegnano accanto alle altre.</p>
+    </div>
+    <img class="schermo" id="schermo" src="/fonderia/assets/editor-1440-BAEh5wsZ.webp" srcset="/fonderia/assets/editor-1440-BAEh5wsZ.webp 1440w, /fonderia/assets/editor-CVikkIDj.webp 2880w" sizes="96vw" alt="L'editor di Fonderia con la F ornamentale di Neoclassico aperta: a sinistra tutti i glifi, al centro i punti del contorno, a destra spazi e misure." width="2880" height="1800" loading="lazy" decoding="async">
+  </section>
+
+  <section class="pesi" aria-labelledby="pesiT">
+    <div class="titolo">
+      <h2 id="pesiT">Un disegno, nove pesi</h2>
+      <p>Dal Regular l'app ricava gli altri pesi e ricontrolla ogni segno. Questa è la a di Tavolo, con le aste da 28 a 208 unità.</p>
+    </div>
+    <div id="pesiFila" role="img" aria-label="La lettera a di Tavolo nei nove pesi, dal più chiaro al più nero"></div>
+  </section>
+
+  <div class="coppia">
+    <section class="accenti" aria-labelledby="accentiT">
+      <div class="titolo">
+        <h2 id="accentiT">Una a, tutte le altre</h2>
+        <p>Le accentate si compongono dalla lettera e dal segno, e la seguono se cambia. In Tavolo 159 segni disegnati ne fanno 344, per 56 lingue europee.</p>
+      </div>
+      <div class="esempio"><p id="accento" aria-hidden="true">à</p><p id="accentoIn" aria-live="polite"></p></div>
+      <div class="segni" id="segni" role="group" aria-label="Scegli un'accentata"></div>
+    </section>
+    <section class="crena" aria-labelledby="crenaT">
+      <div class="titolo">
+        <h2 id="crenaT">Gli spazi, da soli</h2>
+        <p>Margini e crenatura vengono da una regola misurata su font professionali. Dove vuoi decidere tu, basta trascinare la lettera.</p>
+      </div>
+      <p class="grande" id="crenaParola" role="img">TAVOLA</p>
+      <button class="scelta" id="crenaVia" aria-pressed="false">Togli la crenatura</button>
+    </section>
   </div>
-  <div class="specimen" id="specimen"></div>
-</section>
+
+  <section class="uscita" aria-labelledby="uscitaT">
+    <div class="titolo">
+      <h2 id="uscitaT">Esce un file che si installa</h2>
+      <p>Prima di esportare, un controllo dice che cosa manca. Prova con Tavolo, il font di questa pagina: scaricalo e installalo.</p>
+    </div>
+    <dl>
+      <div><dt>OTF</dt><dd>Per installarlo e per la stampa</dd></div>
+      <div><dt>TTF</dt><dd>Per ogni computer, anche in Office</dd></div>
+      <div><dt>WOFF2</dt><dd>Per i siti, il più leggero</dd></div>
+      <div><dt>UFO</dt><dd>Per Glyphs, FontLab e RoboFont</dd></div>
+    </dl>
+  </section>
+
+  <section class="domande" id="domande" aria-labelledby="domandeT">
+    <h2 id="domandeT">Domande</h2>
+    <div>
+      <details name="domande" open><summary>Quanto costa?</summary><p>Niente. Non c'è un account, e non c'è un limite di font o di esportazioni.</p></details>
+      <details name="domande"><summary>Dove finiscono le mie immagini?</summary><p>Restano sul tuo computer. Non c'è un server: i calcoli li fa il browser, e il progetto si salva lì. Per tenerlo al sicuro, scaricane una copia.</p></details>
+      <details name="domande"><summary>Serve un'intelligenza artificiale?</summary><p>No: puoi disegnare a mano o scansionare un alfabeto. Se vuoi farti disegnare i fogli, Fonderia prepara le richieste da dare al generatore che preferisci.</p></details>
+      <details name="domande"><summary>Posso partire da un font che esiste?</summary><p>Puoi aprirlo e studiarlo. Il disegno o il file possono però essere protetti: prima di pubblicarne o venderne una versione, controlla la licenza.</p></details>
+      <details name="domande"><summary>Che lingue copre?</summary><p>Cinquantasei lingue europee con l'alfabeto latino. Un elenco dice quali sono complete e quali lettere mancano alle altre. Greco e cirillico non ci sono ancora.</p></details>
+      <details name="domande"><summary>Funziona sul telefono?</summary><p>Si apre e si ritocca una lettera. Per disegnare un alfabeto intero servono un computer e un mouse.</p></details>
+    </div>
+  </section>
+
+  <section class="chiusura" aria-labelledby="chiusuraT">
+    <h2 id="chiusuraT">Comincia da qui</h2>
+    <ul>
+      <li><button data-come="sImage"><b>Genera da immagine</b><span>Una foto, una scansione o un foglio disegnato da un'IA</span></button></li>
+      <li><button data-come="sDraw"><b>Disegna da zero</b><span>Un font vuoto, con penna, forme e guide</span></button></li>
+      <li><button data-come="sOpen"><b>Apri un file</b><span>Un progetto, un TTF, OTF o WOFF, oppure un UFO compresso</span></button></li>
+      <li><button data-come="sSample"><b>Guarda l'esempio</b><span>Uno slab con poche lettere, da smontare</span></button></li>
+    </ul>
+    <div class="viva" id="colata" aria-hidden="true"></div>
+    <footer>
+      <p>Fonderia è un progetto di <a href="https://dslv.tech">DSLV</a>.</p>
+      <p>I nove font si usano liberamente, con la licenza <a href="https://openfontlicense.org">SIL Open Font License</a>.</p>
+    </footer>
+  </section>
+</div>
 <header>
-  <h1><svg role="img" aria-label="Fonderia" viewBox="0 -723 3903 735"><g id="marchio"><path fill="currentColor" d="M0 -686H468V-570H130V0H0zM763 12Q677 12 619 -17.5Q561 -47 532 -108Q503 -169 503 -263Q503 -358 532 -418.5Q561 -479 619 -508.5Q677 -538 763 -538Q850 -538 907.5 -508.5Q965 -479 994 -418.5Q1023 -358 1023 -263Q1023 -169 994 -108Q965 -47 907.5 -17.5Q850 12 763 12ZM763 -88Q811 -88 840.5 -106.5Q870 -125 883.5 -162.5Q897 -200 897 -256V-270Q897 -326 883.5 -363.5Q870 -401 840.5 -419.5Q811 -438 763 -438Q715 -438 685.5 -419.5Q656 -401 642.5 -363.5Q629 -326 629 -270V-256Q629 -200 642.5 -162.5Q656 -125 685.5 -106.5Q715 -88 763 -88ZM1119 0V-526H1221L1231 -456H1238Q1256 -480 1280.5 -498.5Q1305 -517 1336.5 -527.5Q1368 -538 1406 -538Q1456 -538 1494.5 -520Q1533 -502 1555 -462Q1577 -422 1577 -355V0H1454V-333Q1454 -361 1447.5 -379.5Q1441 -398 1428.5 -409.5Q1416 -421 1398 -426Q1380 -431 1358 -431Q1325 -431 1298.5 -415Q1272 -399 1256.5 -371Q1241 -343 1241 -306V0ZM1878 12Q1814 12 1767 -17Q1720 -46 1694.5 -107Q1669 -168 1669 -264Q1669 -359 1695 -419.5Q1721 -480 1767 -509Q1813 -538 1871 -538Q1907 -538 1937 -530Q1967 -522 1990 -505.5Q2013 -489 2029 -465H2035V-723H2157V0H2056L2046 -70H2039Q2014 -29 1971.5 -8.5Q1929 12 1878 12ZM1916 -93Q1958 -93 1984 -112Q2010 -131 2022.5 -167Q2035 -203 2035 -255V-268Q2035 -307 2028 -338Q2021 -369 2006.5 -390Q1992 -411 1969.5 -422Q1947 -433 1916 -433Q1871 -433 1844.5 -415.5Q1818 -398 1806.5 -361.5Q1795 -325 1795 -269V-255Q1795 -200 1806.5 -164Q1818 -128 1844.5 -110.5Q1871 -93 1916 -93ZM2505 12Q2421 12 2365 -17.5Q2309 -47 2281 -108Q2253 -169 2253 -263Q2253 -358 2281 -418.5Q2309 -479 2365 -508.5Q2421 -538 2505 -538Q2581 -538 2632.5 -509.5Q2684 -481 2710 -422Q2736 -363 2736 -269V-233H2378Q2380 -184 2393 -150.5Q2406 -117 2433.5 -100.5Q2461 -84 2506 -84Q2529 -84 2549 -90Q2569 -96 2584 -108.5Q2599 -121 2607.5 -140Q2616 -159 2616 -184H2736Q2736 -134 2718.5 -97Q2701 -60 2669.5 -36Q2638 -12 2596 0Q2554 12 2505 12ZM2380 -319H2609Q2609 -352 2601.5 -375Q2594 -398 2580.5 -413Q2567 -428 2548 -434.5Q2529 -441 2505 -441Q2466 -441 2439.5 -428Q2413 -415 2399 -388Q2385 -361 2380 -319ZM2832 0V-526H2934L2944 -443H2951Q2961 -468 2975.5 -489.5Q2990 -511 3013 -524.5Q3036 -538 3069 -538Q3085 -538 3098.5 -535Q3112 -532 3119 -529V-414H3082Q3051 -414 3027 -405.5Q3003 -397 2986.5 -379Q2970 -361 2962 -334Q2954 -307 2954 -271V0ZM3186 -607V-723H3308V-607ZM3186 0V-526H3308V0ZM3565 12Q3543 12 3514.5 6.5Q3486 1 3459.5 -14Q3433 -29 3416 -58.5Q3399 -88 3399 -136Q3399 -190 3423 -225.5Q3447 -261 3490.5 -281.5Q3534 -302 3594.5 -310.5Q3655 -319 3727 -319V-362Q3727 -385 3720 -403Q3713 -421 3694.5 -431.5Q3676 -442 3639 -442Q3602 -442 3581 -433Q3560 -424 3552 -411Q3544 -398 3544 -384V-370H3426Q3425 -375 3425 -380Q3425 -385 3425 -392Q3425 -437 3452 -470Q3479 -503 3527 -520.5Q3575 -538 3638 -538Q3710 -538 3756.5 -518Q3803 -498 3826 -461Q3849 -424 3849 -371V-123Q3849 -104 3860 -96Q3871 -88 3884 -88H3916V-4Q3906 0 3887 5.5Q3868 11 3840 11Q3814 11 3793.5 2.5Q3773 -6 3759 -22Q3745 -38 3739 -60H3733Q3716 -39 3692.5 -22.5Q3669 -6 3637.5 3Q3606 12 3565 12ZM3602 -88Q3632 -88 3655.5 -97Q3679 -106 3694.5 -122Q3710 -138 3718.5 -161Q3727 -184 3727 -211V-235Q3672 -235 3625.5 -228Q3579 -221 3551.5 -202Q3524 -183 3524 -148Q3524 -130 3532.5 -116.5Q3541 -103 3558.5 -95.5Q3576 -88 3602 -88Z"/><circle fill="var(--red)" cx="314" cy="-312" r="107"/></g></svg></h1>
+  <h1><button id="bHome" title="Torna all'inizio" aria-label="Fonderia, torna all'inizio"><svg aria-hidden="true" viewBox="0 -723 3903 735"><g id="marchio"><path fill="currentColor" d="M0 -686H468V-570H130V0H0zM763 12Q677 12 619 -17.5Q561 -47 532 -108Q503 -169 503 -263Q503 -358 532 -418.5Q561 -479 619 -508.5Q677 -538 763 -538Q850 -538 907.5 -508.5Q965 -479 994 -418.5Q1023 -358 1023 -263Q1023 -169 994 -108Q965 -47 907.5 -17.5Q850 12 763 12ZM763 -88Q811 -88 840.5 -106.5Q870 -125 883.5 -162.5Q897 -200 897 -256V-270Q897 -326 883.5 -363.5Q870 -401 840.5 -419.5Q811 -438 763 -438Q715 -438 685.5 -419.5Q656 -401 642.5 -363.5Q629 -326 629 -270V-256Q629 -200 642.5 -162.5Q656 -125 685.5 -106.5Q715 -88 763 -88ZM1119 0V-526H1221L1231 -456H1238Q1256 -480 1280.5 -498.5Q1305 -517 1336.5 -527.5Q1368 -538 1406 -538Q1456 -538 1494.5 -520Q1533 -502 1555 -462Q1577 -422 1577 -355V0H1454V-333Q1454 -361 1447.5 -379.5Q1441 -398 1428.5 -409.5Q1416 -421 1398 -426Q1380 -431 1358 -431Q1325 -431 1298.5 -415Q1272 -399 1256.5 -371Q1241 -343 1241 -306V0ZM1878 12Q1814 12 1767 -17Q1720 -46 1694.5 -107Q1669 -168 1669 -264Q1669 -359 1695 -419.5Q1721 -480 1767 -509Q1813 -538 1871 -538Q1907 -538 1937 -530Q1967 -522 1990 -505.5Q2013 -489 2029 -465H2035V-723H2157V0H2056L2046 -70H2039Q2014 -29 1971.5 -8.5Q1929 12 1878 12ZM1916 -93Q1958 -93 1984 -112Q2010 -131 2022.5 -167Q2035 -203 2035 -255V-268Q2035 -307 2028 -338Q2021 -369 2006.5 -390Q1992 -411 1969.5 -422Q1947 -433 1916 -433Q1871 -433 1844.5 -415.5Q1818 -398 1806.5 -361.5Q1795 -325 1795 -269V-255Q1795 -200 1806.5 -164Q1818 -128 1844.5 -110.5Q1871 -93 1916 -93ZM2505 12Q2421 12 2365 -17.5Q2309 -47 2281 -108Q2253 -169 2253 -263Q2253 -358 2281 -418.5Q2309 -479 2365 -508.5Q2421 -538 2505 -538Q2581 -538 2632.5 -509.5Q2684 -481 2710 -422Q2736 -363 2736 -269V-233H2378Q2380 -184 2393 -150.5Q2406 -117 2433.5 -100.5Q2461 -84 2506 -84Q2529 -84 2549 -90Q2569 -96 2584 -108.5Q2599 -121 2607.5 -140Q2616 -159 2616 -184H2736Q2736 -134 2718.5 -97Q2701 -60 2669.5 -36Q2638 -12 2596 0Q2554 12 2505 12ZM2380 -319H2609Q2609 -352 2601.5 -375Q2594 -398 2580.5 -413Q2567 -428 2548 -434.5Q2529 -441 2505 -441Q2466 -441 2439.5 -428Q2413 -415 2399 -388Q2385 -361 2380 -319ZM2832 0V-526H2934L2944 -443H2951Q2961 -468 2975.5 -489.5Q2990 -511 3013 -524.5Q3036 -538 3069 -538Q3085 -538 3098.5 -535Q3112 -532 3119 -529V-414H3082Q3051 -414 3027 -405.5Q3003 -397 2986.5 -379Q2970 -361 2962 -334Q2954 -307 2954 -271V0ZM3186 -607V-723H3308V-607ZM3186 0V-526H3308V0ZM3565 12Q3543 12 3514.5 6.5Q3486 1 3459.5 -14Q3433 -29 3416 -58.5Q3399 -88 3399 -136Q3399 -190 3423 -225.5Q3447 -261 3490.5 -281.5Q3534 -302 3594.5 -310.5Q3655 -319 3727 -319V-362Q3727 -385 3720 -403Q3713 -421 3694.5 -431.5Q3676 -442 3639 -442Q3602 -442 3581 -433Q3560 -424 3552 -411Q3544 -398 3544 -384V-370H3426Q3425 -375 3425 -380Q3425 -385 3425 -392Q3425 -437 3452 -470Q3479 -503 3527 -520.5Q3575 -538 3638 -538Q3710 -538 3756.5 -518Q3803 -498 3826 -461Q3849 -424 3849 -371V-123Q3849 -104 3860 -96Q3871 -88 3884 -88H3916V-4Q3906 0 3887 5.5Q3868 11 3840 11Q3814 11 3793.5 2.5Q3773 -6 3759 -22Q3745 -38 3739 -60H3733Q3716 -39 3692.5 -22.5Q3669 -6 3637.5 3Q3606 12 3565 12ZM3602 -88Q3632 -88 3655.5 -97Q3679 -106 3694.5 -122Q3710 -138 3718.5 -161Q3727 -184 3727 -211V-235Q3672 -235 3625.5 -228Q3579 -221 3551.5 -202Q3524 -183 3524 -148Q3524 -130 3532.5 -116.5Q3541 -103 3558.5 -95.5Q3576 -88 3602 -88Z"/><circle fill="var(--red)" cx="314" cy="-312" r="107"/></g></svg></button></h1>
   <label class="in">Famiglia <input id="fname" maxlength="40"></label>
   <label class="in">Stile <select id="fWeight"><option value="100">Thin 100</option><option value="200">ExtraLight 200</option><option value="300">Light 300</option><option value="400">Regular 400</option><option value="500">Medium 500</option><option value="600">SemiBold 600</option><option value="700">Bold 700</option><option value="800">ExtraBold 800</option><option value="900">Black 900</option></select></label>
   <label class="chk"><input type="checkbox" id="fItalic"> Corsivo</label>
+  <button class="quiet" id="bWeights" popovertarget="weights">Altri pesi</button>
+  <div id="weights" class="menu" popover></div>
   <div class="tools">
     <button class="ico" id="bTheme" popovertarget="themes" data-tip="Tema chiaro o scuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>Tema chiaro o scuro</span></button>
     <div id="themes" class="menu" popover>
@@ -123,7 +264,7 @@
         <div class="row mid"><button class="quiet" id="iUndo" hidden>Annulla correzione</button><button class="quiet" id="iDraw" aria-pressed="false">Disegna un riquadro</button></div>
       </div>
       <div id="iPage" hidden><canvas id="iCv"></canvas><div id="iBoxes"></div></div>
-      <div id="iEmpty"><p>Scegli o trascina qui le immagini con le lettere disposte in righe: fogli generati, foto o scansioni.</p><p>Vedrai ogni glifo trovato, con il carattere che gli verrà assegnato, e potrai correggerlo.</p></div>
+      <div id="iEmpty"><p>Trascina qui i fogli di lettere</p><p>Immagini generate, foto o scansioni, con le lettere disposte in righe. Vedrai ogni glifo trovato, con il carattere che gli verrà assegnato, e potrai correggerlo.</p></div>
     </div>
   </div>
 </dialog>
@@ -212,7 +353,7 @@
     </div>
     <textarea id="prev" class="dlig" spellcheck="false" aria-label="Testo di prova">HOTEL TITOLO
 lino olio nonno
-Quel fez sghembo copre davanti
+Domani si stampa il giornale
 Effimero fiocco, flauto e affluenza: Theodor e Victor sulle strette spire</textarea>
     <div class="foot"><p id="fontState" role="status"></p><p class="note">È il font che esporti. Un riquadro vuoto è una lettera che manca; doppio clic su una parola la porta sul tavolo.</p></div>
   </section>
